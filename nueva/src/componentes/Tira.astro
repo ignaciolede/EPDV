@@ -1,0 +1,21 @@
+---
+// Zonas como escenas de una película: la tira corre de costado mientras se baja.
+import Borde from './Borde.astro'
+import Marco from './Marco.astro'
+const { zonas, sigue = 'indigo' } = Astro.props
+---
+<section class="tira" style={`--n:${zonas.length}`} data-tira>
+  <div class="tira-fija">
+    <ol class="tira-pista">
+      {zonas.map((z, i) => (
+        <li style={`--i:${i}`}>
+          <Marco nombre={z.foto} va={z.va} color={z.color} foco={z.foco} forma="recta" />
+          <h3>{z.nombre}</h3>
+          <p>{z.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <Borde color={sigue} />
+</section>
+<script>import '../scripts/tira.js'</script>

@@ -1,0 +1,80 @@
+{
+  "google": {
+    "titulo": "Hollywood Studios: Star Wars, Toy Story y tips | En Plan de Viajes",
+    "descripcion": "Qué hay en cada zona de Hollywood Studios y los tips de Vero y Diego para organizar tu día."
+  },
+  "grupo": "disney",
+  "url": "hollywood-studios",
+  "nombre": "Hollywood Studios",
+  "volanta": "Walt Disney World",
+  "titulo": [
+    "[Hollywood]",
+    "[Studios]"
+  ],
+  "texto": "El parque del cine. Acá entrás al mundo de Star Wars, te hacés del tamaño de un juguete en Toy Story y subís a la Torre del Terror.",
+  "boton": "Quiero ir a Hollywood Studios",
+  "foto": {
+    "foto": "toy-story-land",
+    "alt": "Slinky Dog Dash, en Toy Story Land",
+    "foco": "70% 50%"
+  },
+  "tag": "hollywood-studios",
+  "sticker": "wow",
+  "paraQuien": "Para fans de Star Wars y Toy Story, y para quienes buscan emociones fuertes.",
+  "forma": "tira",
+  "tituloZonas": "Qué hay en cada [zona]",
+  "zonas": [
+    {
+      "nombre": "Hollywood Boulevard",
+      "texto": "La entrada y el tren de Mickey y Minnie.",
+      "foto": "vero-diego-hollywood",
+      "va": "Hollywood Boulevard",
+      "color": "frosted",
+      "foco": "50% 30%"
+    },
+    {
+      "nombre": "Sunset Boulevard",
+      "texto": "La Torre del Terror y la montaña rusa de los Muppets.",
+      "foto": "sunset-boulevard",
+      "va": "Sunset Boulevard",
+      "color": "coral"
+    },
+    {
+      "nombre": "Galaxy’s Edge",
+      "texto": "El Halcón Milenario y Rise of the Resistance.",
+      "foto": "galaxys-edge",
+      "va": "Galaxy’s Edge",
+      "color": "blue"
+    },
+    {
+      "nombre": "Toy Story Land",
+      "texto": "Slinky Dog Dash y Toy Story Mania!",
+      "foto": "toy-story-land",
+      "foco": "60% 50%"
+    },
+    {
+      "nombre": "Echo Lake",
+      "texto": "Star Tours, Indiana Jones y el show de Frozen.",
+      "foto": "echo-lake",
+      "va": "Echo Lake",
+      "color": "coral"
+    },
+    {
+      "nombre": "The Walt Disney Studios Lot",
+      "texto": "La animación de Disney, por dentro.",
+      "foto": "the-walt-disney-studios-lot",
+      "va": "The Walt Disney Studios Lot",
+      "color": "blue"
+    }
+  ],
+  "tituloTips": "Nuestros [tips]",
+  "tips": [
+    "Recorré Toy Story Land también de noche. Cambia por completo.",
+    "El show de Frozen se sigue bien aunque no hables mucho inglés.",
+    "Cerrá el día con Fantasmic!, el show nocturno."
+  ],
+  "paquetes": [
+    "Disney",
+    "Disney + Universal"
+  ]
+}

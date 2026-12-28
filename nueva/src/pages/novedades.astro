@@ -1,0 +1,34 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/pagina-novedades.json'
+import novedades from '../contenido/novedades.json'
+import { titulo } from '../lib/sitio.js'
+const hoy = new Date().toISOString().slice(0, 10)
+const vigentes = novedades.filter((n) => n.vence >= hoy)
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Novedades">
+  <section class="novedades pagina-novedades">
+    <div class="ancho">
+      <p class="volanta">{c.volanta}</p>
+      <h1 set:html={titulo(c.titulo)} />
+      <Sticker nombre="wow" giro={9} clase="w-1" />
+      <div class="novedades-lista">
+        {vigentes.map((n) => (
+          <article class="oferta-placa" data-vence={n.vence}>
+            <h2>{n.titulo}</h2>
+            <p>{n.texto}</p>
+            <p class="fecha">{n.destacado}</p>
+            <p class="condiciones">{n.condiciones}</p>
+            <a class="boton azul" href="#cotizar" data-destino={n.destino}>Cotizar mi viaje</a>
+          </article>
+        ))}
+        <p class="sin-novedades" hidden={vigentes.length > 0}>{c.vacio}</p>
+      </div>
+    </div>
+    <Borde color="frosted" />
+  </section>
+  <Consulta />
+</Base>

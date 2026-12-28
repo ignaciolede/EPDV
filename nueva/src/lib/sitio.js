@@ -6,10 +6,25 @@ const base = import.meta.env.BASE_URL
 // Páginas que ya existen. Las que faltan muestran un aviso en lugar de un enlace roto.
 const PAGINAS = {
   'Inicio': '',
-  'Universal': 'universal/',
-  'Epic Universe': 'universal/epic-universe/',
+  'Disney': 'disney/',
+  'Magic Kingdom': 'disney/magic-kingdom/',
+  'Epcot': 'disney/epcot/',
+  'Hollywood Studios': 'disney/hollywood-studios/',
+  'Animal Kingdom': 'disney/animal-kingdom/',
+  'Universal': 'universal-resorts/',
+  'Epic Universe': 'universal-resorts/epic-universe/',
+  'Islands of Adventure': 'universal-resorts/universals-islands-of-adventure/',
+  'Universal Studios Florida': 'universal-resorts/universal-studios/',
+  'Volcano Bay': 'universal-resorts/volcano-bay/',
+  'Cruceros': 'cruceros/',
   'Alojamiento': 'alojamiento/',
+  'Entradas': 'entradas/',
+  'Otros destinos': 'otros-destinos/',
+  'Paquetes': 'paquetes/',
+  'Cómo trabajamos': 'como-trabajamos/',
   'Nosotros': 'nosotros/',
+  'Preguntas frecuentes': 'preguntas-frecuentes/',
+  'Novedades': 'novedades/',
 }
 export const enlace = (nombre) => nombre in PAGINAS ? { href: base + PAGINAS[nombre] } : { href: '#', 'data-pronto': '' }
 

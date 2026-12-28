@@ -1,0 +1,66 @@
+{
+  "google": {
+    "titulo": "Entradas para Disney y Universal | En Plan de Viajes",
+    "descripcion": "Qué entrada te conviene para Disney y Universal Orlando: un parque por día, varios parques y pases para esperar menos. Asesoramiento gratis."
+  },
+  "volanta": "Entradas",
+  "titulo": "¿Ya tenés hotel? Vamos por las [entradas]",
+  "texto": "Hay muchas opciones y no todas te sirven. Contanos qué parques querés hacer y te decimos cuál conviene.",
+  "boton": "Quiero mis entradas",
+  "grupos": [
+    {
+      "nombre": "Disney",
+      "aparte": "Aparte está Lightning Lane, el pase pago para esperar menos en algunas atracciones.",
+      "entradas": [
+        {
+          "nombre": "Un parque por día",
+          "texto": "Elegís un parque y te quedás ahí. Es la más simple para una primera vez.",
+          "tags": [
+            "magic-kingdom"
+          ]
+        },
+        {
+          "nombre": "Park Hopper",
+          "texto": "Podés pasar de un parque a otro en el mismo día.",
+          "tags": [
+            "magic-kingdom",
+            "epcot",
+            "hollywood-studios",
+            "animal-kingdom"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Universal",
+      "aparte": "Aparte está el pase Express, para esperar menos en las atracciones que participan.",
+      "entradas": [
+        {
+          "nombre": "Un parque por día",
+          "texto": "Un parque distinto cada día.",
+          "tags": [
+            "universal-studios"
+          ]
+        },
+        {
+          "nombre": "Park to Park",
+          "texto": "Podés pasar de un parque a otro en el mismo día. Es la que necesitás para el Expreso de Hogwarts.",
+          "tags": [
+            "islands-of-adventure",
+            "universal-studios"
+          ]
+        }
+      ]
+    }
+  ],
+  "otras": {
+    "volanta": "Otras atracciones de Orlando",
+    "texto": "SeaWorld, Busch Gardens, LEGOLAND, el centro espacial Kennedy y más. Decinos cuáles te interesan y las sumamos al plan."
+  },
+  "tituloTips": "Lo que conviene [saber]",
+  "tips": [
+    "Definí las fechas antes de comprar: las entradas dependen del día en que empezás.",
+    "Más días no siempre es mejor. Depende de tu ritmo y de con quién viajás."
+  ],
+  "cierre": "Decinos qué [parques] querés hacer"
+}

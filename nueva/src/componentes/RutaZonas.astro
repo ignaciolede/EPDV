@@ -1,0 +1,21 @@
+---
+// Zonas como un recorrido: la línea de vuelo (p. 37) pasa por cada una y el avión avanza con el scroll.
+import Borde from './Borde.astro'
+import Marco from './Marco.astro'
+const { zonas, sigue = 'indigo' } = Astro.props
+---
+<section class="recorrido">
+  <div class="ancho recorrido-caja" data-ruta="zonas">
+    <svg class="ruta-linea" aria-hidden="true"><path class="ruta-base" /><path class="ruta-hecha" /><g class="avion"><path d="M27.5 0c0-2.2-3.6-3.6-7.2-3.6h-9.6L.4-19.4h-5.6l4.6 15.8h-10.4l-4.4-6h-4.2l2.6 9.6-2.6 9.6h4.2l4.4-6H-.6L-5.200 19.400H.4L10.700 3.600h9.600c3.600 0 7.200-1.400 7.200-3.600Z" /></g></svg>
+    <ol>
+      {zonas.map((z) => (
+        <li>
+          <div class="parada"><Marco nombre={z.foto} va={z.va} color={z.color} foco={z.foco} /></div>
+          <div class="recorrido-texto"><h3>{z.nombre}</h3><p>{z.texto}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <Borde color={sigue} />
+</section>
+<script>import '../scripts/ruta.js'</script>

@@ -112,3 +112,14 @@ $$('[data-mezcla]').forEach((m) => {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(m)
   if (!quieto) setInterval(() => { if (!visible || document.hidden) return; pl[i].style.setProperty('--giros', ++giros[i]); i = (i + 1) % 3 }, 1500)
 })
+
+/* Una novedad vencida no se muestra aunque la página no se haya vuelto a publicar */
+{
+  const d = new Date(), hoy = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  $$('[data-vence]').forEach((n) => { if (n.dataset.vence < hoy) n.remove() })
+  const s = $('.novedades'), vacio = $('.sin-novedades')
+  if (s && !$('[data-vence]', s)) {
+    if (vacio) vacio.hidden = false
+    else { s.remove(); $('.preguntas .borde').style.color = 'var(--frosted)' }
+  }
+}

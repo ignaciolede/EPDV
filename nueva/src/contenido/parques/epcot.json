@@ -1,0 +1,62 @@
+{
+  "google": {
+    "titulo": "Epcot: zonas, países y tips | En Plan de Viajes",
+    "descripcion": "Qué hay en cada zona de Epcot, sus once países y los tips de Vero y Diego para aprovechar el día."
+  },
+  "grupo": "disney",
+  "url": "epcot",
+  "nombre": "Epcot",
+  "volanta": "Walt Disney World",
+  "titulo": [
+    "[Epcot]"
+  ],
+  "texto": "De un lado, ciencia, espacio y naturaleza. Del otro, once países alrededor de un lago. Es el parque para caminar, probar comida y descubrir.",
+  "boton": "Quiero ir a Epcot",
+  "foto": {
+    "foto": "epcot-esfera",
+    "alt": "La esfera de Epcot",
+    "foco": "50% 70%"
+  },
+  "tag": "epcot",
+  "sticker": "where-fans-come-true",
+  "paraQuien": "Para quienes disfrutan de comer rico, conocer otras culturas y tomarse el día con calma. También tiene atracciones intensas.",
+  "forma": "portales",
+  "tituloZonas": "Qué hay en cada [zona]",
+  "zonas": [
+    {
+      "nombre": "World Celebration",
+      "texto": "Spaceship Earth, la esfera que se ve de todos lados, y Figment.",
+      "foto": "epcot-esfera",
+      "foco": "50% 60%"
+    },
+    {
+      "nombre": "World Discovery",
+      "texto": "Guardianes de la Galaxia, Test Track y Mission: SPACE.",
+      "foto": "guardianes",
+      "foco": "50% 40%"
+    },
+    {
+      "nombre": "World Nature",
+      "texto": "Soarin’, Nemo y el recorrido de agua de Moana.",
+      "foto": "world-nature",
+      "va": "World Nature",
+      "color": "frosted"
+    },
+    {
+      "nombre": "World Showcase",
+      "texto": "Once países, con Frozen en Noruega y Ratatouille en Francia.",
+      "foto": "japon",
+      "foco": "50% 45%"
+    }
+  ],
+  "tituloTips": "Nuestros [tips]",
+  "tips": [
+    "En Mission: SPACE, si dudás, elegí la misión verde. Es más tranquila que la naranja.",
+    "Sacá la foto del arco de Japón desde el otro lado del lago, a la altura de China.",
+    "Dejá tiempo para comer en los pabellones. Hay festivales en distintas épocas del año."
+  ],
+  "paquetes": [
+    "Disney",
+    "Disney + Universal"
+  ]
+}

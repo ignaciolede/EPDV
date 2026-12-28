@@ -1,0 +1,32 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Mapa from '../componentes/Mapa.astro'
+import Portales from '../componentes/Portales.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/otros-destinos.json'
+import { titulo } from '../lib/sitio.js'
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Otros destinos">
+  <section class="hotel-cabeza en-azul">
+    <div class="ancho hotel-caja">
+      <div class="hotel-titulo"><p class="volanta">{c.volanta}</p><h1 set:html={titulo(c.titulo)} /></div>
+      <div class="hotel-mapa" data-rota>
+        <Mapa fotos={c.destinos} />
+        <Sticker nombre="miami" giro={8} clase="o-1" />
+        <Sticker nombre="new-york" giro={-7} clase="o-2" />
+        <Sticker nombre="where-fans-come-true" giro={-10} clase="o-3" />
+      </div>
+      <div class="hotel-texto"><p>{c.texto}</p><a class="boton crema grande" href="#cotizar" data-destino="Otros destinos">{c.boton}</a></div>
+    </div>
+    <Borde color="parchment" />
+  </section>
+  <div class="aire"></div>
+  <Portales zonas={c.destinos} />
+  <section class="franja en-indigo">
+    <div class="ancho franja-caja"><h2 set:html={titulo(c.no.titulo)} /><div><p>{c.no.texto}</p></div></div>
+    <Borde color="frosted" />
+  </section>
+  <Consulta t={c.cierre} elegido="Otros destinos" />
+</Base>

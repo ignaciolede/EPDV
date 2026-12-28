@@ -8,6 +8,7 @@ const {
   bajada = 'Dejanos estos datos y te respondemos enseguida. Es gratis y no te compromete a comprar.',
   boton = 'Cotizar mi viaje',
   elegido = '',
+  directo = 'Prefiero escribirles por WhatsApp',
 } = Astro.props
 const wa = `https://wa.me/${sitio.whatsapp}`
 const lista = ['Disney', 'Universal', 'Disney + Universal', 'Cruceros', 'Alojamiento', 'Entradas', 'Otros destinos']
@@ -35,7 +36,7 @@ const destinos = !elegido || lista.includes(elegido) ? lista : [elegido, ...list
       <label class="campo"><span>WhatsApp</span><input id="tel" name="tel" type="tel" autocomplete="tel" required /></label>
       <p class="error" role="alert" hidden></p>
       <button class="boton azul grande" type="submit">{boton}</button>
-      <a class="enlace" href={wa}>Prefiero escribirles por WhatsApp</a>
+      <a class="enlace" href={wa}>{directo}</a>
     </form>
   </div>
   <Borde color="blue" />

@@ -1,0 +1,55 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Marco from '../componentes/Marco.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/como-trabajamos.json'
+import sitio from '../contenido/sitio.json'
+import { titulo } from '../lib/sitio.js'
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Cómo trabajamos">
+  <section class="hotel-cabeza en-coral">
+    <div class="ancho hotel-caja">
+      <div class="hotel-titulo"><p class="volanta">{c.volanta}</p><h1 set:html={titulo(c.titulo)} /></div>
+      <div class="hotel-mapa">
+        <Marco nombre="vero-diego-japon" alt="Vero y Diego en Epcot" foco="50% 45%" pronto />
+        <Sticker nombre="superpower" giro={8} clase="o-1 grande" />
+        <Sticker nombre="vero-y-diego" giro={-8} clase="o-3" />
+      </div>
+      <div class="hotel-texto">
+        <p>{c.texto}</p>
+        <a class="boton crema-coral grande" href="#cotizar">Cotizar mi viaje</a>
+        <p class="hotel-respaldo">{sitio.respaldo.slice(0, 2).join(' · ')}</p>
+      </div>
+    </div>
+    <Borde color="indigo" />
+  </section>
+
+  <section class="pasos camino">
+    <div class="ancho"><h2 set:html={titulo(c.tituloPasos)} /></div>
+    <div class="ancho recorrido-caja" data-ruta="zonas">
+      <svg class="ruta-linea" aria-hidden="true"><path class="ruta-base" /><path class="ruta-hecha" /><g class="avion"><path d="M27.5 0c0-2.2-3.6-3.6-7.2-3.6h-9.6L.4-19.4h-5.6l4.6 15.8h-10.4l-4.4-6h-4.2l2.6 9.6-2.6 9.6h4.2l4.4-6H-.6L-5.2 19.4H.4L10.7 3.6h9.6c3.6 0 7.2-1.4 7.2-3.6Z" /></g></svg>
+      <ol>{c.pasos.map((p, i) => <li><b class="numero" aria-hidden="true">#{i + 1}</b><div class="recorrido-texto"><h3>{p.titulo}</h3><p>{p.texto}</p></div></li>)}</ol>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="pedir">
+    <div class="ancho pedir-caja">
+      <div><h2 set:html={titulo(c.pedir.titulo)} /><p class="bajada">{c.pedir.texto}</p></div>
+      <div class="ficha">
+        <ul>{c.pedir.datos.map((d) => <li>{d}</li>)}</ul>
+        <p>{c.pedir.cierre}</p>
+      </div>
+    </div>
+    <Borde color="blue" />
+  </section>
+
+  <section class="franja en-azul">
+    <div class="ancho franja-caja"><h2 set:html={titulo(c.tiempo.titulo)} /><div><p>{c.tiempo.texto}</p></div></div>
+    <Borde color="frosted" />
+  </section>
+  <Consulta t={c.cierre} bajada={c.cierreTexto} />
+  <script>import '../scripts/ruta.js'</script>
+</Base>

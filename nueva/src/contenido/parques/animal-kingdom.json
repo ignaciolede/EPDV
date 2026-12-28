@@ -1,0 +1,73 @@
+{
+  "google": {
+    "titulo": "Animal Kingdom: safari, Avatar y tips | En Plan de Viajes",
+    "descripcion": "Qué hay en cada zona de Animal Kingdom y los tips de Vero y Diego para ver más animales y aprovechar el día."
+  },
+  "grupo": "disney",
+  "url": "animal-kingdom",
+  "nombre": "Animal Kingdom",
+  "volanta": "Walt Disney World",
+  "titulo": [
+    "[Animal]",
+    "[Kingdom]"
+  ],
+  "texto": "Un parque para mirar con tiempo. Hay un safari con animales reales, senderos, shows y el mundo de Avatar.",
+  "boton": "Quiero ir a Animal Kingdom",
+  "foto": {
+    "foto": "everest",
+    "alt": "Expedition Everest, en Animal Kingdom",
+    "foco": "50% 40%"
+  },
+  "tag": "animal-kingdom",
+  "sticker": "nos-vimos-en-disney",
+  "paraQuien": "Para familias que aman los animales y para quienes quieren un día más cerca de la naturaleza. Avatar y Everest suman la adrenalina.",
+  "forma": "ruta",
+  "tituloZonas": "Qué hay en cada [zona]",
+  "zonas": [
+    {
+      "nombre": "Oasis",
+      "texto": "Los primeros animales, apenas entrás.",
+      "foto": "oasis",
+      "va": "Oasis",
+      "color": "frosted"
+    },
+    {
+      "nombre": "Discovery Island",
+      "texto": "El Árbol de la Vida y el show de Zootopia.",
+      "foto": "discovery-island",
+      "va": "Discovery Island",
+      "color": "indigo"
+    },
+    {
+      "nombre": "Pandora",
+      "texto": "Avatar Flight of Passage y el río Na’vi.",
+      "foto": "pandora",
+      "va": "Pandora",
+      "color": "blue"
+    },
+    {
+      "nombre": "África",
+      "texto": "El safari y el show del Rey León.",
+      "foto": "africa",
+      "va": "África",
+      "color": "coral"
+    },
+    {
+      "nombre": "Asia",
+      "texto": "Expedition Everest y Kali River Rapids.",
+      "foto": "everest",
+      "foco": "50% 40%"
+    }
+  ],
+  "tituloTips": "Nuestros [tips]",
+  "tips": [
+    "Hacé el safari temprano. Los animales están más activos.",
+    "Conocé Pandora de día y también cuando baja el sol.",
+    "En Kali River Rapids te vas a mojar. Llevá una bolsa para el celular y los documentos.",
+    "Al show del Rey León, llevá pañuelos."
+  ],
+  "paquetes": [
+    "Disney",
+    "Disney + Universal"
+  ]
+}

@@ -4,7 +4,7 @@ import { $, $$, quieto, escena } from './util.js'
 const sec = $('[data-portales]')
 if (sec && !quieto) {
   sec.classList.add('viva')
-  const mundos = $$('.mundo', sec), capas = $$('.mundo-foto', sec), textos = $$('.mundo-zocalo', sec), fijo = $('.portales-fijo', sec)
+  const capas = $$('.mundo-foto', sec), textos = $$('.mundo-zocalo', sec), fijo = $('.portales-fijo', sec)
   const trazo = $('#mapa path'), largo = trazo.getTotalLength(), N = 150
   const puntos = Array.from({ length: N }, (_, i) => { const p = trazo.getPointAtLength(largo * i / N); return [p.x / 666.3 - .5, p.y / 748 - .5] })
   const suave = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t)
@@ -13,7 +13,7 @@ if (sec && !quieto) {
   mide()
   const pinta = (p) => {
     // El último mundo queda un momento en pantalla
-    const x = Math.min(1, p * 1.1) * (mundos.length - 1), k = Math.min(mundos.length - 2, Math.floor(x)), t = x - k
+    const x = Math.min(1, p * 1.1) * (capas.length - 1), k = Math.min(capas.length - 2, Math.floor(x)), t = x - k
     const chico = Math.min(W * .46, H * .36), lleno = Math.max(W * 1.18, H * 1.55 * .891)
     const asoma = suave(t / .2), cruza = Math.max(0, (t - .38) / .62) ** 2.2
     textos.forEach((z, i) => z.classList.toggle('activo', i === (t > .8 ? k + 1 : k)))

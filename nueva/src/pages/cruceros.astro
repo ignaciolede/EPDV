@@ -1,0 +1,75 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Marco from '../componentes/Marco.astro'
+import Tips from '../componentes/Tips.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/cruceros.json'
+import { titulo } from '../lib/sitio.js'
+const base = import.meta.env.BASE_URL
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Cruceros">
+  <section class="mar" data-mar>
+    <div class="ancho mar-texto">
+      <p class="volanta">{c.volanta}</p>
+      <h1 set:html={titulo(c.titulo)} />
+      <p>{c.texto}</p>
+      <a class="boton azul grande" href="#cotizar" data-destino="Cruceros">{c.boton}</a>
+    </div>
+    <div class="mar-agua" aria-hidden="true">
+      <span class="mar-barco"><img src={`${base}stickers/crucero.svg`} alt="" /></span>
+      <i class="ola a"></i><i class="ola b"></i>
+    </div>
+  </section>
+
+  <section class="franja en-indigo para-vos">
+    <div class="ancho">
+      <h2 set:html={titulo(c.paraVos.titulo)} />
+      <p class="quien-texto" data-lee>{c.paraVos.texto}</p>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="valores a-bordo">
+    <div class="ancho">
+      <div class="a-bordo-intro">
+        <Marco nombre={c.disney.foto.foto} va={c.disney.foto.va} color={c.disney.foto.color} />
+        <div><h2 set:html={titulo(c.disney.titulo)} /><p class="bajada">{c.disney.texto}</p></div>
+      </div>
+      <dl>{c.disney.temas.map((t) => <div><dt>{t.nombre}</dt><dd>{t.texto}</dd></div>)}</dl>
+    </div>
+    <Borde color="blue" />
+  </section>
+
+  <section class="incluye">
+    <div class="ancho">
+      <h2 set:html={titulo(c.incluye.titulo)} />
+      <div class="incluye-placas">
+        <div class="si"><h3>{c.incluye.si}</h3><ul>{c.incluye.listaSi.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="no"><h3>{c.incluye.no}</h3><ul>{c.incluye.listaNo.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="dupla">
+    <div class="ancho dupla-caja">
+      <article><Marco nombre="crucero-puerto" va="El barco en el puerto" color="frosted" forma="recta" /><h2>{c.salen.titulo}</h2><p>{c.salen.texto}</p></article>
+      <article><Marco nombre="crucero-y-parques" va="Vero y Diego en cubierta" color="indigo" forma="recta" /><h2>{c.dos.titulo}</h2><p>{c.dos.texto}</p></article>
+    </div>
+    <Borde color="coral" />
+  </section>
+
+  <section class="pensar companias">
+    <div class="ancho"><h2 set:html={titulo(c.otras.titulo)} /></div>
+    <ul class="pensar-tira" tabindex="0" aria-label="Otras compañías">
+      {c.otras.lista.map((o, i) => <li class="placa-mapa" style={`--i:${i}`}><h3>{o.nombre}</h3><p>{o.texto}</p></li>)}
+    </ul>
+    <p class="ancho companias-cierre">{c.otras.cierre}</p>
+    <Borde color="indigo" />
+  </section>
+
+  <Tips tips={c.tips} sigue="frosted" />
+  <Consulta t={c.cierre} elegido="Cruceros" />
+  <script>import '../scripts/mar.js'</script>
+</Base>

@@ -1,0 +1,101 @@
+{
+  "google": {
+    "titulo": "Cruceros Disney, MSC, Royal Caribbean y más | En Plan de Viajes",
+    "descripcion": "Qué incluye un crucero Disney, de dónde sale y qué otras compañías hay. Te ayudamos a elegir, con asesoramiento gratis."
+  },
+  "volanta": "Cruceros",
+  "titulo": "Subí a bordo y [disfrutá]",
+  "texto": "Un crucero junta hotel, comidas, shows y destinos en un solo viaje. Te ayudamos a elegir el barco, el recorrido y la fecha.",
+  "boton": "Quiero ir de crucero",
+  "paraVos": {
+    "titulo": "¿Es para [vos]?",
+    "texto": "Si querés desarmar la valija una sola vez y despertarte en lugares distintos, sí. Funciona muy bien con chicos, en pareja y con varias generaciones juntas."
+  },
+  "disney": {
+    "titulo": "Cruceros [Disney]",
+    "texto": "Personajes, shows, piletas y espacios para cada edad. Nosotros navegamos en el Disney Wish y al bajar ya queríamos volver.",
+    "foto": {
+      "foto": "vero-diego-crucero",
+      "va": "Vero y Diego en el Disney Wish",
+      "color": "blue"
+    },
+    "temas": [
+      {
+        "nombre": "Shows",
+        "texto": "Espectáculos en vivo, fiestas en cubierta, películas y encuentros con personajes."
+      },
+      {
+        "nombre": "Comidas",
+        "texto": "Desayuno, almuerzo y cena, con un restaurante temático distinto cada noche."
+      },
+      {
+        "nombre": "Chicos",
+        "texto": "Clubes y actividades por edad, también para adolescentes."
+      },
+      {
+        "nombre": "Adultos",
+        "texto": "Espacios solo para grandes."
+      },
+      {
+        "nombre": "Playas propias",
+        "texto": "Castaway Cay o Lookout Cay, en Bahamas, en la mayoría de los recorridos por Bahamas y el Caribe."
+      }
+    ]
+  },
+  "incluye": {
+    "titulo": "Qué incluye y qué [no]",
+    "si": "Está incluido",
+    "no": "Va aparte",
+    "listaSi": [
+      "Camarote y comidas en los restaurantes principales",
+      "Gaseosas, café y helado",
+      "Shows, piletas y clubes para chicos",
+      "Actividades de playa en las islas de Disney"
+    ],
+    "listaNo": [
+      "Restaurantes premium, solo para adultos",
+      "Bebidas con alcohol",
+      "Guardería para bebés",
+      "Excursiones, spa y fotos"
+    ]
+  },
+  "salen": {
+    "titulo": "¿De dónde salen?",
+    "texto": "Varios barcos salen de Florida, desde Puerto Cañaveral y Fort Lauderdale, hacia Bahamas y el Caribe. Según la época también hay recorridos por Alaska y Europa. Te decimos qué hay para tus fechas."
+  },
+  "dos": {
+    "titulo": "¿Crucero, parques o los dos?",
+    "texto": "Depende de los días y de las ganas de moverte. Si buscás descanso, el crucero. Si querés no parar, los parques. Y si tenés tiempo, se pueden hacer los dos: desde Orlando a Puerto Cañaveral se llega por tierra."
+  },
+  "otras": {
+    "titulo": "Otras [compañías]",
+    "lista": [
+      {
+        "nombre": "Royal Caribbean",
+        "texto": "Mucha actividad a bordo y CocoCay, su isla en Bahamas con toboganes."
+      },
+      {
+        "nombre": "MSC",
+        "texto": "Compañía europea, con Ocean Cay, su isla en Bahamas."
+      },
+      {
+        "nombre": "Carnival",
+        "texto": "Ambiente relajado y divertido, con playas propias en Bahamas."
+      },
+      {
+        "nombre": "Celebrity",
+        "texto": "Un perfil más premium."
+      },
+      {
+        "nombre": "Virgin",
+        "texto": "Solo para adultos, con club de playa en Bimini."
+      }
+    ],
+    "cierre": "Contanos qué te gusta y te decimos cuál va mejor con vos."
+  },
+  "tips": [
+    "Bajate la aplicación de Disney Cruise Line antes de viajar. La cuenta regresiva también se disfruta.",
+    "Guardá las valijas abajo de la cama. Entran y ganás lugar en el camarote."
+  ],
+  "cierre": "¿Zarpamos? Contanos tu [idea]"
+}

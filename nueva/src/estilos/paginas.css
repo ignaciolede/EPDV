@@ -74,10 +74,10 @@
 .parque-cabeza { background: var(--blue); color: var(--parchment); padding: calc(var(--alto-barra) + 20px) 0 clamp(70px, 10vw, 150px) }
 .parque-escena { position: relative; display: grid; justify-items: center }
 .parque-escena .marco { width: min(76vw, 50svh, 640px) }
-.parque-escena h1 { text-align: center; margin-top: -31vw; font-size: clamp(80px, 26.5vw, 300px); line-height: .84; z-index: 2 }
+.parque-escena h1 { text-align: center; margin-top: calc(-31vw * var(--k)); font-size: calc(min(26.5vw, 300px) * var(--k)); line-height: .84; z-index: 2 }
 .parque-escena mark { color: var(--blue) }
 .parque-escena mark::before { background: var(--parchment) }
-.parque-escena h1 span:nth-child(1) { rotate: -3deg; translate: -9vw 0 }
+.parque-escena h1 span:nth-child(1) { rotate: -3deg; translate: var(--dx) 0 }
 .parque-escena h1 span:nth-child(2) { rotate: 1.5deg }
 .parque-escena > .placa { position: absolute; right: 5vw; top: 34px; padding: 12px; border-radius: 14px; z-index: 3 }
 .parque-escena > .placa img { height: clamp(86px, 15svh, 150px) }
@@ -111,11 +111,14 @@
 
 .tips { background: var(--indigo); color: var(--parchment); padding: 60px 0 clamp(100px, 14vw, 200px) }
 .tips-caja { display: grid; gap: 40px }
-.tips ol { display: grid; gap: 34px }
-.tips li { display: flex; gap: 20px; align-items: center }
-.tips li:nth-child(even) .numero { rotate: 9deg }
-.tips li p { font-size: clamp(20px, 2.1vw, 29px); font-weight: 700; line-height: 1.3; text-wrap: pretty }
-.posters.son-2 .poster-mas > div { max-width: 34vw }
+.tips-titulo { position: relative }
+.t-1 { width: 118px; right: 0; top: -104px }
+.tips ol { display: grid; gap: 26px }
+.tips li { position: sticky; top: calc(var(--alto-barra) + 24px + var(--i) * 16px); min-height: min(300px, 46svh); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; padding: 24px 24px 28px; border-radius: 24px; background: var(--parchment); color: var(--indigo); rotate: -1.6deg }
+.tips li:nth-child(even) { background: var(--frosted); rotate: 1.4deg }
+.tips .numero { background: var(--coral); color: var(--parchment) }
+.tips li:nth-child(even) .numero { background: var(--blue); rotate: 9deg }
+.tips li p { font-size: clamp(21px, 2.3vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; text-wrap: pretty }
 
 /* Alojamiento */
 .hotel-cabeza { background: var(--frosted); color: var(--indigo); padding: calc(var(--alto-barra) + 24px) 0 clamp(80px, 11vw, 170px) }
@@ -198,9 +201,9 @@
 .es-hoy .rueda { width: .53em }
 .es-hoy .rueda:last-child { width: 0 }
 .viva .historia-caja .mapa { height: 100%; min-height: 0; max-height: 44svh; margin: -26px auto 0; z-index: 2 }
-.viva ol { display: grid }
-.viva li { grid-area: 1 / 1; margin: 0 !important; min-height: 10.6em; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .2s, transform .2s, visibility .2s }
-.viva li.activo { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .2s, transform .5s var(--sale) .2s, visibility 0s .2s }
+.historia.viva ol { display: grid }
+.historia.viva li { grid-area: 1 / 1; margin: 0 !important; min-height: 10.6em; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .2s, transform .2s, visibility .2s }
+.historia.viva li.activo { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .2s, transform .5s var(--sale) .2s, visibility 0s .2s }
 
 .valores { padding: 60px 0 clamp(100px, 14vw, 200px) }
 .valores h2 { color: var(--blue) }
@@ -225,6 +228,190 @@
 .js .manifiesto [data-lee] .leida { color: var(--parchment) }
 .manifiesto .remate { font-size: clamp(46px, 13vw, 116px); line-height: .94; margin-bottom: .5em; text-wrap: balance }
 .firma { width: min(56vw, 330px); color: var(--parchment) }
+
+/* Disney va en coral y Universal en azul */
+.es-disney { background: var(--coral) }
+.es-disney mark { color: var(--coral) }
+.es-disney .boton.crema { color: var(--coral) }
+.lineas-3 h1 { margin-top: calc(-52vw * var(--k)) }
+
+/* Zonas como recorrido, con la línea de vuelo (p. 37) */
+.recorrido { padding: 30px 0 clamp(100px, 14vw, 200px) }
+.recorrido-caja { position: relative; margin-top: 40px }
+.recorrido-caja ol { position: relative; display: grid; gap: 54px }
+.recorrido li { display: grid; gap: 16px; justify-items: start }
+.recorrido .ruta-hecha { stroke: var(--coral) }
+.recorrido .avion { fill: var(--indigo) }
+.parada { width: min(66vw, 340px); transition: transform .6s var(--pega) }
+.recorrido li:nth-child(even) { justify-items: end; text-align: right }
+.recorrido li.pasado .parada { transform: rotate(-3deg) }
+.recorrido li.pasado:nth-child(even) .parada { transform: rotate(3deg) }
+.recorrido .recorrido-texto { background: var(--parchment); padding-block: 4px }
+.recorrido h3 { font-size: clamp(40px, 11.4vw, 60px); color: var(--blue) }
+.recorrido-texto p { margin-top: 8px; max-width: 24em; text-wrap: pretty }
+
+/* Zonas como tira de película */
+.tira { padding: 10px 0 clamp(80px, 12vw, 170px) }
+.tira-pista { display: flex; gap: 18px; padding-inline: 20px }
+.tira:not(.viva) .tira-pista { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px }
+.tira li { flex: 0 0 min(80vw, 62svh); scroll-snap-align: start }
+.tira li .recta { border-radius: 24px; aspect-ratio: 4 / 4.4 }
+.tira h3 { margin-top: 18px; font-size: clamp(38px, 10.6vw, 58px); color: var(--blue) }
+.tira p { margin-top: 8px; max-width: 26em }
+.tira.viva { height: calc(100svh + (var(--n) - 1) * 62svh); padding: 0 }
+.viva .tira-fija { position: sticky; top: var(--alto-barra); height: calc(100svh - var(--alto-barra)); overflow: clip; display: flex; align-items: center; padding-bottom: clamp(20px, 5vw, 80px) }
+.viva .tira-pista { width: 100%; will-change: transform }
+.tira.viva li:nth-child(even) { translate: 0 18px }
+
+/* Banda de un solo tema */
+.en-indigo { background: var(--indigo); color: var(--parchment) }
+.en-azul { background: var(--blue); color: var(--parchment) }
+.en-coral { background: var(--coral); color: var(--parchment) }
+.en-azul mark, .boleteria mark, .duda-cabeza mark { color: var(--blue) }
+.en-coral mark, .boleteria mark { color: var(--coral) }
+:is(.en-azul, .en-coral, .boleteria, .duda-cabeza) mark::before { background: var(--parchment) }
+.franja { padding: 60px 0 clamp(100px, 14vw, 200px) }
+.franja-caja { display: grid; gap: 22px }
+.franja-caja p { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.5; max-width: 32em; text-wrap: pretty }
+.franja .dupla-enlaces { margin-top: 14px }
+.f-1 { width: 116px; right: 20px; top: -46px }
+.js .en-indigo [data-lee] span { color: var(--blue) }
+.js .en-indigo [data-lee] .leida { color: var(--parchment) }
+.para-vos .quien-texto { margin-top: 26px }
+
+/* Disney */
+.al-centro .cabeza-placa mark { font-size: 1.24em }
+.dias { padding: 50px 0 70px }
+.dias h2 { color: var(--blue) }
+.dias .quien-texto { margin-top: 26px }
+.paquetes.sin-aire { padding-top: 10px }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.par .marco:first-child { rotate: -3deg }
+.par .marco:last-child { rotate: 3deg; translate: 0 26px }
+
+/* Cruceros: el barco navega con el scroll */
+.mar { background: var(--frosted); color: var(--indigo); min-height: 100svh; padding-top: calc(var(--alto-barra) + 26px); display: flex; flex-direction: column; overflow: clip }
+.mar h1 { color: var(--blue); font-size: clamp(56px, 18.6vw, 150px) }
+.mar-texto { position: relative; z-index: 2 }
+.mar-texto > p:not(.volanta) { margin: 16px 0 20px; font-size: clamp(17px, 1.6vw, 21px); max-width: 28em; text-wrap: pretty }
+.mar-agua { position: relative; flex: 1; min-height: 250px; margin-top: 10px }
+.mar-agua .ola { height: 130px }
+.mar-agua .ola.a { bottom: 30px }
+.mar-agua .ola.b { bottom: -40px }
+.mar-barco { position: absolute; left: 50%; bottom: 66px; width: min(78vw, 34svh, 620px); translate: calc(-50% + var(--x, 0px)) 0 }
+.mar-barco img { width: 100%; animation: flota 5s ease-in-out infinite alternate; transform-origin: 50% 90% }
+.a-bordo-intro { display: grid; gap: 28px; align-items: center }
+.a-bordo-intro .marco { width: min(76vw, 420px); margin-inline: auto }
+.incluye { background: var(--blue); color: var(--parchment); padding: 60px 0 clamp(100px, 14vw, 200px) }
+.incluye mark { color: var(--blue) }
+.incluye mark::before { background: var(--parchment) }
+.incluye-placas { display: grid; gap: 18px; margin-top: 36px }
+.incluye-placas > div { border-radius: 24px; padding: 28px 24px 32px; background: var(--parchment); color: var(--indigo); rotate: -1.2deg }
+.incluye-placas .no { background: var(--indigo); color: var(--parchment); rotate: 1.2deg }
+.incluye h3 { font-size: clamp(42px, 11vw, 66px); color: var(--blue) }
+.incluye .no h3 { color: var(--frosted) }
+.incluye ul { margin-top: 18px; display: grid; gap: 14px }
+.incluye li { position: relative; padding-left: 38px; font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35 }
+.incluye li::before { content: ''; position: absolute; left: 0; top: 0; width: 25px; height: 25px; background: var(--coral); mask: url('../recursos/estrella.svg') center / contain no-repeat; -webkit-mask: url('../recursos/estrella.svg') center / contain no-repeat }
+.incluye .no li::before { background: none; mask: none; -webkit-mask: none; border-top: 4px solid var(--frosted); width: 20px; top: 11px; height: 0 }
+.companias .pensar-tira li { flex-basis: min(76vw, 330px); padding: 0 40px; gap: 12px }
+.companias li h3 { font-size: clamp(42px, 11vw, 54px); line-height: .92 }
+.companias li p { font: 400 16px/1.42 Inter, sans-serif; text-transform: none; color: var(--indigo); text-wrap: balance }
+.companias-cierre { font-size: clamp(18px, 1.7vw, 23px); font-weight: 700; margin-top: 20px }
+
+/* Entradas: boletos troquelados */
+.boleteria { background: var(--coral); color: var(--parchment); padding: calc(var(--alto-barra) + 26px) 0 clamp(80px, 11vw, 170px); overflow: clip }
+.boleteria h1 { font-size: clamp(50px, 15.4vw, 128px) }
+.boleteria-caja { display: grid; gap: 30px }
+.boleteria-texto { margin: 18px 0 20px; font-size: clamp(17px, 1.6vw, 21px); max-width: 28em; text-wrap: pretty }
+.ticket { --r: 15px; background: var(--parchment); color: var(--indigo); border-radius: 20px; mask: radial-gradient(circle at 0 var(--corte), #0000 var(--r), #000 calc(var(--r) + .5px)) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% var(--corte), #0000 var(--r), #000 calc(var(--r) + .5px)) 100% 0 / 51% 100% no-repeat; -webkit-mask: radial-gradient(circle at 0 var(--corte), #0000 var(--r), #000 calc(var(--r) + .5px)) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% var(--corte), #0000 var(--r), #000 calc(var(--r) + .5px)) 100% 0 / 51% 100% no-repeat }
+.abanico { position: relative; height: min(82vw, 44svh, 400px); aspect-ratio: 1.1; margin-inline: auto }
+.funda { position: absolute; filter: drop-shadow(5px 0 0 var(--coral)) drop-shadow(-5px 0 0 var(--coral)) drop-shadow(0 -5px 0 var(--coral)); left: 50%; bottom: 0; height: 88%; aspect-ratio: .62; translate: -50% 0; transform-origin: 50% 115%; rotate: calc((var(--i) - 1) * 23deg); animation: abre 1s var(--pega) backwards .25s }
+.funda:nth-child(2) { z-index: 2 }
+.abanico .ticket::after, .ticket-tags::after { content: ''; position: absolute; left: 24px; right: 24px; top: var(--corte); border-top: 3px dashed var(--coral) }
+.abanico img { max-width: 76%; height: auto; max-height: 100%; margin: auto }
+.abanico .ticket { --corte: 76%; position: relative; height: 100%; display: grid; grid-template-rows: 62%; place-items: start center; padding: 14% 0 0 }
+@keyframes abre { from { rotate: 0deg; transform: translateY(40%) } }
+.tickets { padding: 56px 0 clamp(100px, 14vw, 200px) }
+.tickets h2 { font-size: clamp(64px, 19vw, 150px) }
+.tickets ul { display: grid; gap: 22px; margin-top: 34px }
+.tickets .ticket { --corte: 190px; position: relative }
+.en-parchment .ticket { background: var(--blue); color: var(--parchment) }
+.ticket-tags { height: 190px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 20px }
+.ticket-tags img { height: calc(120px - (var(--c) - 1) * 13px); max-width: calc((100% - 30px) / var(--c)); object-fit: contain; animation: salta 3.2s calc(var(--j) * .32s) var(--sale) infinite }
+.en-parchment .ticket-tags img { background: var(--parchment); border-radius: 12px; padding: 7px }
+.en-parchment .ticket-tags::after { border-color: var(--parchment) }
+@keyframes salta { 0%, 22%, 100% { transform: none } 10% { transform: translateY(-16px) rotate(-5deg) } }
+.ticket-tags[style*="--c:1"] img { animation: none }
+.ticket-texto { padding: 26px 26px 32px }
+.ticket h3 { font-size: clamp(44px, 12vw, 72px) }
+.en-indigo .ticket h3 { color: var(--blue) }
+.ticket-texto p { margin-top: 10px; font-size: clamp(17px, 1.5vw, 20px); max-width: 26em; text-wrap: pretty }
+.tickets-aparte { margin-top: 30px; font-weight: 700; font-size: clamp(18px, 1.7vw, 23px); max-width: 32em; text-wrap: pretty }
+.quien.otras-atracciones { padding-bottom: clamp(100px, 14vw, 200px) }
+
+/* Otros destinos y Cómo trabajamos */
+.hotel-cabeza:is(.en-azul, .en-coral) { color: var(--parchment) }
+.hotel-cabeza.en-azul { background: var(--blue) }
+.hotel-cabeza.en-coral { background: var(--coral) }
+.hotel-cabeza:is(.en-azul, .en-coral) h1 { color: var(--parchment) }
+.o-1 { width: 44%; right: -13%; top: 9% }
+.o-2 { width: 40%; left: -13%; top: 44% }
+.o-3 { width: 36%; right: -4%; bottom: 4% }
+.o-1.grande { width: 34% }
+.hotel-respaldo { font-weight: 700; font-size: 15px !important }
+.aire { height: clamp(16px, 4vw, 60px) }
+
+.camino ol { gap: 74px }
+.camino .recorrido-caja { margin-top: 60px }
+.camino li { display: flex; gap: 20px; align-items: flex-start }
+.camino li:nth-child(even) { flex-direction: row-reverse; text-align: right; margin-left: auto }
+.camino .recorrido-texto { background: var(--indigo) }
+.camino li p { max-width: 24em }
+.camino h3 { font-size: clamp(32px, 9.6vw, 84px); white-space: nowrap }
+.camino li.pasado .numero { background: var(--coral); transform: scale(1.15) }
+
+.pedir { padding: 60px 0 clamp(100px, 14vw, 200px) }
+.pedir h2 { color: var(--blue) }
+.pedir-caja { display: grid; gap: 34px; align-items: center }
+.ficha { background: var(--blue); color: var(--parchment); border-radius: 26px; padding: 10px 26px 30px; rotate: 1.4deg }
+.ficha li { font: 700 clamp(36px, 10vw, 60px)/1 'Roc Condensed', Impact, sans-serif; text-transform: uppercase; padding: 24px 0 14px; border-bottom: 3px solid var(--parchment) }
+.ficha p { margin-top: 22px }
+
+/* Paquetes */
+.pagina-paquetes { padding-top: calc(var(--alto-barra) + 30px) }
+.pagina-paquetes h1 { color: var(--blue); font-size: clamp(56px, 17vw, 140px) }
+.pagina-paquetes .encabezado { position: relative }
+.p-1 { width: 104px; right: 0; top: -4px }
+.pasos-cortos { margin: 40px 0 26px; display: grid; gap: 26px }
+.pasos-cortos li { display: grid; grid-template-columns: 66px 1fr; gap: 0 18px }
+.pasos-cortos .numero { grid-row: 1 / 3 }
+.pasos-cortos li:nth-child(even) .numero { background: var(--coral); rotate: 9deg }
+.pasos-cortos h3 { font-size: clamp(36px, 9.6vw, 44px) }
+
+/* Preguntas frecuentes */
+.duda-cabeza { background: var(--blue); color: var(--parchment); padding: calc(var(--alto-barra) + 30px) 0 clamp(90px, 12vw, 190px) }
+.duda-cabeza .ancho { position: relative }
+.duda-cabeza h1 { font-size: clamp(56px, 17.4vw, 170px) }
+.duda-cabeza p:not(.volanta) { margin-top: 18px; font-size: clamp(17px, 1.6vw, 21px); max-width: 30em; text-wrap: pretty }
+.duda-indice { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px }
+.duda-indice a { font: 700 clamp(27px, 7.4vw, 44px)/1 'Roc Condensed', Impact, sans-serif; text-transform: uppercase; text-decoration: none; background: var(--parchment); color: var(--blue); padding: .34em .5em .2em; border-radius: 12px; rotate: calc((var(--i) - 1) * -1.8deg); transition: transform .4s var(--pega) }
+.duda-indice a:active { transform: scale(.95) }
+.q-1 { width: clamp(92px, 15vw, 210px); right: 0; top: -14px }
+.grupo { display: grid; gap: 22px; scroll-margin-top: 110px }
+.grupo + .grupo { margin-top: 80px }
+.grupo h2 { color: var(--blue); font-size: clamp(46px, 12.6vw, 84px) }
+.todas details p { padding-bottom: 6px }
+.todas details .enlace { background: none; border: 0; padding: 8px 0 22px; font-size: 15px; cursor: pointer }
+
+/* Novedades */
+.pagina-novedades { padding-top: calc(var(--alto-barra) + 30px); min-height: 90svh }
+.pagina-novedades .ancho { position: relative }
+.pagina-novedades h1 { font-size: clamp(56px, 17.4vw, 170px) }
+.novedades-lista { isolation: isolate; display: grid; gap: 70px; margin-top: 64px }
+.oferta-placa h2 { font-size: clamp(38px, 10vw, 54px) !important; color: var(--blue) }
+.w-1 { width: clamp(90px, 14vw, 200px); right: 0; top: -10px }
+.sin-novedades { font-size: clamp(23px, 6vw, 40px); font-weight: 700; line-height: 1.25; max-width: 20em }
 
 @media (min-width: 600px) and (max-width: 899px) {
   .parque-foto { width: 56% }
@@ -273,7 +460,7 @@
   .parque-escena { flex: 1; align-items: center }
   .parque-escena .volanta { position: absolute; left: 40px; top: 10px }
   .parque-escena .marco { width: auto; height: min(68svh, 720px) }
-  .parque-escena h1 { position: absolute; margin: 0; top: 50%; left: 0; right: 0; translate: 0 -50%; font-size: min(13.6vw, 27svh); line-height: .86; pointer-events: none }
+  .parque-escena h1 { position: absolute; margin: 0; top: 50%; left: 0; right: 0; translate: 0 -50%; font-size: calc(min(13.6vw, 27svh) * var(--k)); line-height: .86; pointer-events: none }
   .parque-escena h1 span:nth-child(1) { translate: -20vw -3svh }
   .parque-escena h1 span:nth-child(2) { translate: 14vw 7svh }
   .parque-escena > .placa { right: 9vw; top: 4% }
@@ -287,7 +474,10 @@
   .mundo p { margin: 0 0 8px; min-height: 0 }
 
   .tips { padding-top: 100px }
-  .tips-caja { grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center }
+  .tips-caja { grid-template-columns: 1fr 1.15fr; gap: 80px }
+  .tips-titulo { position: sticky; top: calc(var(--alto-barra) + 40px); align-self: start }
+  .t-1 { width: 190px; right: auto; left: 46%; top: auto; bottom: -170px }
+  .tips li { padding: 32px 36px 36px; min-height: min(340px, 48svh) }
 
   .hotel-caja { grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr auto; column-gap: 70px; min-height: calc(100svh - var(--alto-barra) - 150px) }
   .hotel-titulo { align-self: end }
@@ -320,7 +510,7 @@
   .viva .historia-caja { grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; column-gap: 80px; align-content: center }
   .viva .anio { justify-content: flex-start; font-size: min(25vw, 45svh); align-self: end; margin: 0 }
   .viva .historia-caja .mapa { grid-area: 1 / 2 / 4 / 3; height: min(70svh, 40vw); max-height: none; margin: 0; align-self: center }
-  .viva li { min-height: 0 }
+  .historia.viva li { min-height: 0 }
 
   .valores { padding-top: 100px }
   .valores dl { margin-top: 50px }
@@ -336,4 +526,83 @@
 
   .manifiesto { padding-top: 120px }
   .manifiesto .ancho { width: min(1060px, 100% - 80px) }
+
+  .lineas-3 h1 span:nth-child(1) { translate: -20vw 0 }
+  .lineas-3 h1 span:nth-child(2) { translate: 4vw 0 }
+  .lineas-3 h1 span:nth-child(3) { translate: 12vw 0 }
+  .lineas-1 h1 span:nth-child(1) { translate: 0 0 }
+  .recorrido-caja { margin-top: 20px }
+  .recorrido-caja ol { gap: 50px }
+  .recorrido li, .recorrido li:nth-child(even) { grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; justify-items: start; text-align: left }
+  .parada { width: min(100%, 440px); justify-self: end }
+  .recorrido li:nth-child(even) .parada { order: 2; justify-self: start }
+  .recorrido li:nth-child(even) .recorrido-texto { justify-self: end; text-align: right }
+  .recorrido h3 { font-size: clamp(56px, 6vw, 92px) }
+  .recorrido-texto p { font-size: 20px }
+  .recorrido li:nth-child(even) p { margin-left: auto }
+
+  .tira-pista { gap: 40px; padding-inline: max(40px, 50vw - 620px) }
+  .tira li { flex-basis: min(46vw, 74svh) }
+  .tira li .recta { aspect-ratio: 4 / 2.9 }
+  .tira h3 { font-size: clamp(48px, 5vw, 76px) }
+  .tira p { font-size: 19px }
+
+  .franja { padding-top: 100px }
+  .franja-caja { grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center }
+  .f-1 { width: 190px; right: 60px; top: -120px }
+  .posters.son-2 .poster-mas > div { max-width: 34vw }
+  .al-centro .cabeza-placa { width: min(44vw, 52svh, 620px) }
+  .dias { padding: 90px 0 }
+  .par { gap: 20px }
+
+  .mar h1 { font-size: min(10vw, 19svh, 170px) }
+  .mar-texto { width: min(1240px, 100% - 80px) }
+  .mar-agua { min-height: 270px; margin-top: -170px }
+  .mar-barco { left: 70%; width: min(46vw, 66svh, 700px) }
+  .mar-agua .ola { height: 150px }
+  .mar-agua .ola.a { bottom: -8px }
+  .mar-agua .ola.b { bottom: -74px }
+  .mar-barco { bottom: -22px }
+  .a-bordo-intro { grid-template-columns: 1fr 1.1fr; gap: 80px; margin-bottom: 40px }
+  .a-bordo.valores dl > div { grid-template-columns: 1.4fr 1fr }
+  .a-bordo dd { font-size: 20px }
+  .incluye { padding-top: 100px }
+  .incluye-placas { grid-template-columns: 1.1fr 1fr; gap: 26px; margin-top: 60px }
+  .incluye-placas > div { padding: 40px 44px 46px }
+  .incluye-placas .no { translate: 0 40px }
+  .companias .pensar-tira li { flex-basis: 300px; padding: 0 28px }
+  .companias li h3 { font-size: clamp(30px, 3vw, 46px) }
+  .companias li p { font-size: clamp(13px, 1.1vw, 16px) }
+
+  .boleteria-caja { grid-template-columns: 1.35fr 1fr; align-items: center; min-height: calc(100svh - var(--alto-barra) - 170px); gap: 60px }
+  .boleteria h1 { font-size: min(8vw, 15.5svh, 128px) }
+  .abanico { height: min(62svh, 38vw, 560px); aspect-ratio: auto; width: 100% }
+  .tickets { padding-top: 90px }
+  .tickets ul { grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 50px }
+  .tickets .ticket { --corte: 240px; transition: transform .5s var(--pega) }
+  .tickets .ticket:hover { transform: rotate(-1.5deg) scale(1.02) }
+  .ticket-tags { height: 240px; gap: 14px }
+  .ticket-tags img { height: calc(150px - (var(--c) - 1) * 12px) }
+  .ticket-texto { padding: 32px 40px 40px }
+
+  .camino ol { gap: 60px }
+  .camino li { max-width: 60%; gap: 34px }
+  .camino li p { font-size: 20px }
+  .pedir { padding-top: 100px }
+  .pedir-caja { grid-template-columns: 1fr 1fr; gap: 90px }
+  .ficha { padding: 20px 44px 44px }
+
+  .pagina-paquetes { padding-top: calc(var(--alto-barra) + 50px) }
+  .pagina-paquetes h1 { font-size: min(9.4vw, 140px) }
+  .p-1 { width: 150px; right: 2% }
+  .pasos-cortos { grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 60px }
+  .pasos-cortos li { display: block }
+  .pasos-cortos h3 { font-size: clamp(28px, 3vw, 42px); margin-top: 20px }
+
+  .duda-cabeza h1 { font-size: min(11.6vw, 170px) }
+  .grupo { grid-template-columns: 1fr 1.5fr; gap: 80px }
+  .grupo + .grupo { margin-top: 130px }
+  .grupo h2 { position: sticky; top: 120px; align-self: start }
+  .pagina-novedades h1 { font-size: min(11.6vw, 170px) }
+  .novedades-lista { margin-top: 90px }
 }

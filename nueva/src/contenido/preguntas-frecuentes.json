@@ -1,0 +1,92 @@
+{
+  "google": {
+    "titulo": "Preguntas frecuentes | En Plan de Viajes",
+    "descripcion": "Cuánto cuesta el asesoramiento, quién nos respalda y cómo planificamos tu viaje a Disney, Universal o en crucero."
+  },
+  "volanta": "Preguntas frecuentes",
+  "titulo": "Todo lo que querés [saber]",
+  "texto": "Te explicamos cada paso para que viajes con información real y no te pierdas de nada.",
+  "grupos": [
+    {
+      "nombre": "El servicio",
+      "preguntas": [
+        {
+          "pregunta": "¿Cuánto cuesta el asesoramiento?",
+          "respuesta": "Nada. Te asesoramos, planificamos y acompañamos gratis. Solo pagás lo que comprás para tu viaje."
+        },
+        {
+          "pregunta": "¿Qué hacen ustedes por mí?",
+          "respuesta": "Te ayudamos a elegir, armamos la propuesta, hacemos las reservas y te acompañamos antes, durante y después del viaje."
+        },
+        {
+          "pregunta": "¿Trabajan solo con Disney y Universal?",
+          "respuesta": "Son nuestra especialidad. También organizamos cruceros, hoteles y actividades en otros destinos."
+        },
+        {
+          "pregunta": "¿Venden vuelos?",
+          "respuesta": "No. Nos ocupamos del resto del viaje."
+        },
+        {
+          "pregunta": "¿Puedo consultar si no vivo en Argentina?",
+          "respuesta": "Sí. Trabajamos con viajeros de habla hispana de distintos países."
+        },
+        {
+          "pregunta": "¿Y si surge un problema durante el viaje?",
+          "respuesta": "Nos escribís y lo resolvemos. Atendemos urgencias y seguimos tu viaje de principio a fin, así que no estás solo en ningún momento."
+        }
+      ]
+    },
+    {
+      "nombre": "Seguridad y respaldo",
+      "preguntas": [
+        {
+          "pregunta": "¿Cómo sé que puedo confiar en ustedes?",
+          "respuesta": "Somos agentes de viajes autorizados por Magic Holidays, con IATA 00500775. Y somos personas reales: si querés, hacemos un Zoom y nos conocemos antes de avanzar."
+        },
+        {
+          "pregunta": "¿Qué es Magic Holidays?",
+          "respuesta": "Es la agencia de viajes de Estados Unidos con la que trabajamos. Vos hablás siempre con nosotros."
+        },
+        {
+          "pregunta": "¿Por qué con ustedes y no directo en Disney?",
+          "respuesta": "Porque pagás lo mismo que comprando directo, y además tenés a alguien que ya estuvo ahí, te guía paso a paso y resuelve lo que surja."
+        },
+        {
+          "pregunta": "¿Pedir una cotización me compromete a algo?",
+          "respuesta": "No. Te la pasamos, la charlamos y decidís con tranquilidad."
+        },
+        {
+          "pregunta": "¿Por qué me piden los datos de quienes viajan?",
+          "respuesta": "Porque los necesitamos para armar tu cotización. Te los pedimos recién cuando ya estamos hablando, no en el primer contacto."
+        }
+      ]
+    },
+    {
+      "nombre": "Tu viaje y tu presupuesto",
+      "preguntas": [
+        {
+          "pregunta": "¿De qué depende el costo del viaje?",
+          "respuesta": "De la fecha, los días, el hotel, cuántos viajan y qué quieren hacer."
+        },
+        {
+          "pregunta": "¿Por qué no hay precios en la web?",
+          "respuesta": "Porque cada viaje es distinto y los valores cambian. Preferimos pasarte un número real, pensado para ustedes."
+        },
+        {
+          "pregunta": "¿Qué pasa si no me alcanza para hacer todo?",
+          "respuesta": "No hace falta hacer todo en un solo viaje. Contanos qué es lo más importante para ustedes y armamos la propuesta a partir de eso."
+        },
+        {
+          "pregunta": "¿Con cuánta anticipación conviene escribirles?",
+          "respuesta": "Apenas tengas una idea de cuándo querés viajar. Con más tiempo hay más opciones para elegir."
+        },
+        {
+          "pregunta": "¿Puedo saber todos los detalles antes de reservar?",
+          "respuesta": "Vas a saber qué estás reservando. Algunos detalles no se pueden definir con un año de anticipación, y esos los vemos juntos más cerca de la fecha."
+        }
+      ]
+    }
+  ],
+  "cierre": "¿Te quedó alguna [duda]?",
+  "cierreTexto": "Escribinos y la vemos juntos."
+}

@@ -1,0 +1,50 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Tips from '../componentes/Tips.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/entradas.json'
+import { titulo } from '../lib/sitio.js'
+const base = import.meta.env.BASE_URL
+const abanico = ['epcot', 'universal-park-to-park', 'magic-kingdom']
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Entradas">
+  <section class="boleteria">
+    <div class="ancho boleteria-caja">
+      <div>
+        <p class="volanta">{c.volanta}</p>
+        <h1 set:html={titulo(c.titulo)} />
+        <p class="boleteria-texto">{c.texto}</p>
+        <a class="boton crema-coral grande" href="#cotizar" data-destino="Entradas">{c.boton}</a>
+      </div>
+      <div class="abanico" aria-hidden="true">{abanico.map((t, i) => <span class="funda" style={`--i:${i}`}><span class="ticket"><img src={`${base}stickers/${t}.svg`} alt="" /></span></span>)}</div>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  {c.grupos.map((g, k) => (
+    <section class:list={['tickets', k ? 'en-indigo' : 'en-parchment']}>
+      <div class="ancho">
+        <h2 set:html={titulo(`[${g.nombre}]`)} />
+        <ul>
+          {g.entradas.map((e) => (
+            <li class="ticket">
+              <div class="ticket-tags" style={`--c:${e.tags.length}`}>{e.tags.map((t, j) => <img style={`--j:${j}`} src={`${base}stickers/${t}.svg`} alt="" />)}</div>
+              <div class="ticket-texto"><h3>{e.nombre}</h3><p>{e.texto}</p></div>
+            </li>
+          ))}
+        </ul>
+        <p class="tickets-aparte">{g.aparte}</p>
+      </div>
+      <Borde color={k ? 'parchment' : 'indigo'} />
+    </section>
+  ))}
+
+  <section class="quien otras-atracciones">
+    <div class="ancho"><p class="volanta">{c.otras.volanta}</p><p class="quien-texto" data-lee>{c.otras.texto}</p></div>
+    <Borde color="indigo" />
+  </section>
+
+  <Tips t={c.tituloTips} tips={c.tips} propios={false} sigue="frosted" />
+  <Consulta t={c.cierre} elegido="Entradas" />
+</Base>

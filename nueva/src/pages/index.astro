@@ -109,7 +109,7 @@ const fotosOferta = oferta.map((o) => o.foto ? { foto: o.foto, foco: o.foco } : 
       <p class="volanta">Cómo trabajamos</p>
       <h2>Del viaje soñado al viaje <mark>vivido</mark></h2>
     </div>
-    <div class="ruta ancho">
+    <div class="ruta ancho" data-ruta="pasos">
       <svg class="ruta-linea" aria-hidden="true"><path class="ruta-base" /><path class="ruta-hecha" /><g class="avion"><path d="M27.5 0c0-2.2-3.6-3.6-7.2-3.6h-9.6L.4-19.4h-5.6l4.6 15.8h-10.4l-4.4-6h-4.2l2.6 9.6-2.6 9.6h4.2l4.4-6H-.6L-5.200 19.400H.4L10.700 3.600h9.600c3.600 0 7.200-1.400 7.200-3.600Z" /></g></svg>
       <ol>
         {pasos.map((p, i) => <li><b class="numero" aria-hidden="true">#{i + 1}</b><div><h3>{p.titulo}</h3><p>{p.texto}</p></div></li>)}

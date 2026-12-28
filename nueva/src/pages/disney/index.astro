@@ -1,0 +1,72 @@
+---
+import Base from '../../plantillas/Base.astro'
+import Borde from '../../componentes/Borde.astro'
+import Sticker from '../../componentes/Sticker.astro'
+import Marco from '../../componentes/Marco.astro'
+import Posters from '../../componentes/Posters.astro'
+import Consulta from '../../componentes/Consulta.astro'
+import c from '../../contenido/disney.json'
+import { enlace, foto, titulo } from '../../lib/sitio.js'
+const fondo = foto(c.foto.foto, c.foto)
+const parques = c.parques.map((p) => ({ ...p, va: enlace(p.nombre), boton: 'Conocer el parque' }))
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Disney" precarga={fondo.src}>
+  <section class="cabeza con-placa al-centro">
+    <div class="cabeza-foto">
+      <img src={fondo.src} alt={fondo.alt} style={`object-position:${fondo.foco}`} />
+      <div class="cabeza-placa">
+        <div class="placa-mapa">
+          <p class="volanta">{c.volanta}</p>
+          <h1>{c.titulo.map((l) => <span set:html={titulo(l) + ' '} />)}</h1>
+        </div>
+        <Sticker nombre="i-love-magic" giro={8} clase="c-1" />
+        <Sticker nombre="nos-vimos-en-disney" giro={-9} clase="c-2" />
+      </div>
+    </div>
+    <div class="cabeza-zocalo">
+      <Borde color="parchment" />
+      <div class="ancho">
+        <p>{c.texto}</p>
+        <a class="boton azul grande" href="#cotizar" data-destino="Disney">{c.boton}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dias">
+    <div class="ancho">
+      <h2 set:html={titulo(c.dias.titulo)} />
+      <p class="quien-texto" data-lee>{c.dias.texto}</p>
+    </div>
+  </section>
+
+  <section class="paquetes sin-aire">
+    <div class="ancho"><h2 set:html={titulo(c.tituloParques)} /></div>
+    <Posters fichas={parques} />
+    <Borde color="indigo" />
+  </section>
+
+  <section class="franja en-indigo">
+    <div class="ancho franja-caja">
+      <h2 set:html={titulo(c.alojarse.titulo)} />
+      <div>
+        <p>{c.alojarse.texto}</p>
+        <p class="dupla-enlaces"><a class="enlace" {...enlace('Alojamiento')}>Ver dónde alojarse</a> <a class="enlace" {...enlace('Entradas')}>Ver entradas</a></p>
+      </div>
+      <Sticker nombre="home-disney" giro={-8} clase="f-1" />
+    </div>
+    <Borde color="blue" />
+  </section>
+
+  <section class="mundos en-azul">
+    <div class="ancho mundos-caja">
+      <div class="par">{c.lejos.fotos.map((f) => <Marco nombre={f.foto} va={f.va} color={f.color} />)}</div>
+      <div>
+        <h2 set:html={titulo(c.lejos.titulo)} />
+        <p class="bajada">{c.lejos.texto}</p>
+      </div>
+    </div>
+    <Borde color="frosted" />
+  </section>
+
+  <Consulta t={c.cierre} elegido="Disney" />
+</Base>

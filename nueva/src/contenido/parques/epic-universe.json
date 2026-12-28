@@ -1,21 +1,71 @@
 {
-  "google": { "titulo": "Epic Universe: mundos y atracciones | En Plan de Viajes", "descripcion": "Cómo es Epic Universe, el parque más nuevo de Universal Orlando: Super Nintendo World, el Ministerio de Magia, dragones y monstruos." },
+  "google": {
+    "titulo": "Epic Universe: mundos y atracciones | En Plan de Viajes",
+    "descripcion": "Cómo es Epic Universe, el parque más nuevo de Universal Orlando: Super Nintendo World, el Ministerio de Magia, dragones y monstruos."
+  },
   "nombre": "Epic Universe",
   "volanta": "Universal Orlando Resort",
-  "titulo": ["[Epic]", "[Universe]"],
+  "titulo": [
+    "[Epic]",
+    "[Universe]"
+  ],
   "texto": "El parque más nuevo de Universal. Cruzás un portal y cambiás de mundo: de Mario a los monstruos, de los dragones a la magia.",
   "boton": "Quiero ir a Epic Universe",
-  "foto": { "foto": "epic-universe", "alt": "La entrada de Epic Universe", "foco": "50% 20%" },
+  "foto": {
+    "foto": "epic-universe",
+    "alt": "La entrada de Epic Universe",
+    "foco": "50% 20%"
+  },
   "paraQuien": "Para fans de Nintendo, de Harry Potter y de los monstruos clásicos. También para quienes ya conocen Orlando y buscan algo nuevo.",
   "tituloZonas": "Qué hay en cada [mundo]",
   "zonas": [
-    { "nombre": "Celestial Park", "texto": "El centro del parque, con la montaña rusa Stardust Racers y una calesita.", "foto": "celestial-park", "va": "Celestial Park", "color": "frosted" },
-    { "nombre": "Super Nintendo World", "texto": "La carrera de Mario Kart, Yoshi y los carritos mineros de Donkey Kong.", "foto": "nintendo", "foco": "50% 60%" },
-    { "nombre": "Ministerio de Magia", "texto": "La batalla en el Ministerio y el show Le Cirque Arcanus.", "foto": "ministerio-de-magia", "va": "El Ministerio de Magia", "color": "coral" },
-    { "nombre": "Isla de Berk", "texto": "El mundo de Cómo entrenar a tu dragón: montaña rusa familiar, show y juegos para los más chicos.", "foto": "isla-de-berk", "va": "Isla de Berk", "color": "blue" },
-    { "nombre": "Dark Universe", "texto": "Frankenstein, el hombre lobo y los monstruos de Universal.", "foto": "dark-universe", "va": "Dark Universe", "color": "indigo" }
+    {
+      "nombre": "Celestial Park",
+      "texto": "El centro del parque, con la montaña rusa Stardust Racers y una calesita.",
+      "foto": "celestial-park",
+      "va": "Celestial Park",
+      "color": "frosted"
+    },
+    {
+      "nombre": "Super Nintendo World",
+      "texto": "La carrera de Mario Kart, Yoshi y los carritos mineros de Donkey Kong.",
+      "foto": "nintendo",
+      "foco": "50% 60%"
+    },
+    {
+      "nombre": "Ministerio de Magia",
+      "texto": "La batalla en el Ministerio y el show Le Cirque Arcanus.",
+      "foto": "ministerio-de-magia",
+      "va": "El Ministerio de Magia",
+      "color": "coral"
+    },
+    {
+      "nombre": "Isla de Berk",
+      "texto": "El mundo de Cómo entrenar a tu dragón: montaña rusa familiar, show y juegos para los más chicos.",
+      "foto": "isla-de-berk",
+      "va": "Isla de Berk",
+      "color": "blue"
+    },
+    {
+      "nombre": "Dark Universe",
+      "texto": "Frankenstein, el hombre lobo y los monstruos de Universal.",
+      "foto": "dark-universe",
+      "va": "Dark Universe",
+      "color": "indigo"
+    }
   ],
   "tituloTips": "Para tener en [cuenta]",
-  "tips": ["Está separado de los otros parques de Universal. Conviene dedicarle un día entero.", "El hotel Helios Grand está pegado al parque."],
-  "paquetes": ["Universal", "Disney + Universal"]
+  "tips": [
+    "Está separado de los otros parques de Universal. Conviene dedicarle un día entero.",
+    "El hotel Helios Grand está pegado al parque."
+  ],
+  "paquetes": [
+    "Universal",
+    "Disney + Universal"
+  ],
+  "grupo": "universal",
+  "url": "epic-universe",
+  "tag": "epic-universe",
+  "sticker": "wow",
+  "forma": "portales"
 }

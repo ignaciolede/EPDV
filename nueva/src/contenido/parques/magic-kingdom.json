@@ -1,0 +1,79 @@
+{
+  "google": {
+    "titulo": "Magic Kingdom: zonas, atracciones y tips | En Plan de Viajes",
+    "descripcion": "Qué hay en cada zona de Magic Kingdom, para quién es y los tips de Vero y Diego para tu primera visita."
+  },
+  "grupo": "disney",
+  "url": "magic-kingdom",
+  "nombre": "Magic Kingdom",
+  "volanta": "Walt Disney World",
+  "titulo": [
+    "[Magic]",
+    "[Kingdom]"
+  ],
+  "texto": "Es el parque del castillo y el que todos imaginan cuando piensan en Disney. Si es tu primera vez, empezá por acá.",
+  "boton": "Quiero ir a Magic Kingdom",
+  "foto": {
+    "foto": "castillo",
+    "alt": "El castillo de Magic Kingdom",
+    "foco": "50% 40%"
+  },
+  "tag": "magic-kingdom",
+  "sticker": "i-love-magic",
+  "paraQuien": "Para todos. Es el que mejor funciona con chicos chicos, y también tiene montañas rusas para los más grandes.",
+  "forma": "ruta",
+  "tituloZonas": "Qué hay en cada [zona]",
+  "zonas": [
+    {
+      "nombre": "Main Street, U.S.A.",
+      "texto": "La entrada, los negocios y la mejor vista del castillo.",
+      "foto": "main-street",
+      "foco": "50% 40%"
+    },
+    {
+      "nombre": "Adventureland",
+      "texto": "Piratas del Caribe y Jungle Cruise.",
+      "foto": "adventureland",
+      "va": "Adventureland",
+      "color": "blue"
+    },
+    {
+      "nombre": "Frontierland",
+      "texto": "Big Thunder Mountain y Tiana’s Bayou Adventure.",
+      "foto": "frontierland",
+      "va": "Frontierland",
+      "color": "indigo"
+    },
+    {
+      "nombre": "Liberty Square",
+      "texto": "La Mansión Embrujada.",
+      "foto": "liberty-square",
+      "va": "Liberty Square",
+      "color": "frosted"
+    },
+    {
+      "nombre": "Fantasyland",
+      "texto": "Peter Pan, los Siete Enanitos, Dumbo e It’s a Small World.",
+      "foto": "personajes",
+      "foco": "50% 60%"
+    },
+    {
+      "nombre": "Tomorrowland",
+      "texto": "Space Mountain, TRON y Buzz Lightyear.",
+      "foto": "tomorrowland",
+      "va": "Tomorrowland",
+      "color": "indigo"
+    }
+  ],
+  "tituloTips": "Nuestros [tips]",
+  "tips": [
+    "Si es tu primera vez, llegá en ferry. La vista del castillo desde el agua es parte del paseo.",
+    "En la montaña rusa de los Siete Enanitos, mirales las caras.",
+    "En Dumbo, mirá el piso: vas a encontrar maníes.",
+    "Quedate hasta la noche para ver los fuegos frente al castillo."
+  ],
+  "paquetes": [
+    "Disney",
+    "Disney + Universal"
+  ]
+}

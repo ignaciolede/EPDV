@@ -1,0 +1,44 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/preguntas-frecuentes.json'
+import { titulo } from '../lib/sitio.js'
+const id = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const datos = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.grupos.flatMap((g) => g.preguntas).map((p) => ({ '@type': 'Question', name: p.pregunta, acceptedAnswer: { '@type': 'Answer', text: p.respuesta } })) }
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Preguntas frecuentes">
+  <section class="duda-cabeza">
+    <div class="ancho">
+      <p class="volanta">{c.volanta}</p>
+      <h1 set:html={titulo(c.titulo)} />
+      <p>{c.texto}</p>
+      <nav class="duda-indice" aria-label="Temas">{c.grupos.map((g, i) => <a href={`#${id(g.nombre)}`} style={`--i:${i}`}>{g.nombre}</a>)}</nav>
+      <Sticker nombre="hacks" giro={10} clase="q-1" />
+    </div>
+    <Borde color="parchment" />
+  </section>
+  <section class="preguntas todas">
+    <div class="ancho">
+      {c.grupos.map((g) => (
+        <div class="grupo" id={id(g.nombre)}>
+          <h2>{g.nombre}</h2>
+          <div>
+            {g.preguntas.map((p) => (
+              <details id={id(p.pregunta)}>
+                <summary>{p.pregunta}<i aria-hidden="true"></i></summary>
+                <p>{p.respuesta}</p>
+                <button type="button" class="enlace" data-copia>Copiar el enlace</button>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <Borde color="frosted" />
+  </section>
+  <Consulta t={c.cierre} bajada={c.cierreTexto} directo="Preguntar por WhatsApp" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(datos)} />
+  <script>import '../scripts/preguntas.js'</script>
+</Base>

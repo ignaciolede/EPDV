@@ -1,0 +1,31 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Posters from '../componentes/Posters.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/pagina-paquetes.json'
+import pasos from '../contenido/pasos.json'
+import { enlace, titulo } from '../lib/sitio.js'
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Paquetes">
+  <section class="paquetes pagina-paquetes">
+    <div class="ancho encabezado">
+      <p class="volanta">{c.volanta}</p>
+      <h1 set:html={titulo(c.titulo)} />
+      <p class="bajada">{c.texto}</p>
+      <Sticker nombre="aprobado" giro={7} clase="p-1" />
+    </div>
+    <Posters />
+    <Borde color="indigo" />
+  </section>
+  <section class="franja en-indigo">
+    <div class="ancho">
+      <h2>Del viaje soñado al viaje <mark>vivido</mark></h2>
+      <ol class="pasos-cortos">{pasos.map((p, i) => <li><b class="numero" aria-hidden="true">#{i + 1}</b><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
+      <a class="enlace" {...enlace('Cómo trabajamos')}>Ver cómo trabajamos</a>
+    </div>
+    <Borde color="frosted" />
+  </section>
+  <Consulta />
+</Base>

@@ -1,0 +1,25 @@
+---
+// Zonas como portales: la siguiente asoma dentro del mapa, que crece hasta ocupar toda la pantalla.
+import Borde from './Borde.astro'
+import { foto } from '../lib/sitio.js'
+const { zonas, sigue = 'indigo' } = Astro.props
+const lista = zonas.map((z) => ({ ...z, f: foto(z.foto, z) }))
+---
+<section class="portales" style={`--n:${lista.length}`} data-portales>
+  <div class="portales-fijo">
+    {lista.map((z, i) => (
+      <article class="mundo" style={`--i:${i}`}>
+        <div class="mundo-foto">
+          <img src={z.f.src} alt={z.f.alt} loading={i > 1 ? 'lazy' : 'eager'} style={`object-position:${z.f.foco}`} />
+          {z.f.falta && <span class="falta">{z.f.falta}</span>}
+        </div>
+        <div class="mundo-zocalo">
+          <Borde color="parchment" />
+          <div class="ancho"><h3>{z.nombre}</h3><p>{z.texto}</p></div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <Borde color={sigue} />
+</section>
+<script>import '../scripts/portales.js'</script>

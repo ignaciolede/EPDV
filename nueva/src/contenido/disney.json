@@ -1,0 +1,91 @@
+{
+  "google": {
+    "titulo": "Viajes a Disney World | En Plan de Viajes",
+    "descripcion": "Cuántos días ir, dónde alojarse y cómo es cada parque de Walt Disney World. Vero y Diego te ayudan a planear tu viaje, con asesoramiento gratis."
+  },
+  "volanta": "Walt Disney World",
+  "titulo": [
+    "El viaje que",
+    "soñaste, bien",
+    "[planeado]"
+  ],
+  "texto": "Cuatro parques temáticos, parques de agua, hoteles y mucho por elegir. Te ayudamos a ordenar todo para que solo te ocupes de disfrutarlo.",
+  "boton": "Quiero ir a Disney",
+  "foto": {
+    "foto": "castillo-noche",
+    "alt": "El castillo de Magic Kingdom, de noche",
+    "foco": "50% 60%"
+  },
+  "dias": {
+    "titulo": "¿Cuántos días [conviene] ir?",
+    "texto": "Si es tu primera vez, te recomendamos al menos 5 o 6 días completos de parques. Si ya fuiste, también: los parques cambian todos los años y siempre queda algo pendiente."
+  },
+  "alojarse": {
+    "titulo": "¿Dónde [alojarse]?",
+    "texto": "Podés quedarte en un hotel de Disney o afuera. En los de Disney estás cerca de todo y tenés beneficios para entrar y moverte por los parques. Afuera hay más variedad. Te ayudamos a comparar según lo que busquen."
+  },
+  "tituloParques": "Los [parques]",
+  "parques": [
+    {
+      "nombre": "Magic Kingdom",
+      "texto": "El del castillo. El clásico de la primera vez.",
+      "fotos": [
+        "castillo"
+      ],
+      "foco": "50% 40%",
+      "tags": [
+        "magic-kingdom"
+      ]
+    },
+    {
+      "nombre": "Epcot",
+      "texto": "Tecnología, naturaleza y una vuelta al mundo en un día.",
+      "fotos": [
+        "epcot-esfera"
+      ],
+      "foco": "50% 60%",
+      "tags": [
+        "epcot"
+      ]
+    },
+    {
+      "nombre": "Hollywood Studios",
+      "texto": "Star Wars, Toy Story y el mundo del cine.",
+      "fotos": [
+        "toy-story-land"
+      ],
+      "foco": "65% 50%",
+      "tags": [
+        "hollywood-studios"
+      ]
+    },
+    {
+      "nombre": "Animal Kingdom",
+      "texto": "Un safari, animales reales y el mundo de Avatar.",
+      "fotos": [
+        "everest"
+      ],
+      "foco": "50% 40%",
+      "tags": [
+        "animal-kingdom"
+      ]
+    }
+  ],
+  "lejos": {
+    "titulo": "También en California y [París]",
+    "texto": "Si querés conocer Disneyland en California o Disneyland Paris, también te ayudamos a planearlo.",
+    "fotos": [
+      {
+        "foto": "disneyland-california",
+        "va": "Disneyland, en California",
+        "color": "frosted"
+      },
+      {
+        "foto": "disneyland-paris",
+        "va": "Disneyland Paris",
+        "color": "indigo"
+      }
+    ]
+  },
+  "cierre": "¿Armamos tu viaje a [Disney]?"
+}

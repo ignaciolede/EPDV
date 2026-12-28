@@ -1,0 +1,9 @@
+---
+import Parque from '../../plantillas/Parque.astro'
+// Las direcciones salen de "url" en cada archivo de contenido/parques. Las que ya existían en la web antigua se conservan.
+export function getStaticPaths() {
+  const parques = Object.values(import.meta.glob('../../contenido/parques/*.json', { eager: true, import: 'default' }))
+  return parques.filter((p) => p.grupo === 'disney').map((c) => ({ params: { parque: c.url }, props: { c } }))
+}
+---
+<Parque c={Astro.props.c} />

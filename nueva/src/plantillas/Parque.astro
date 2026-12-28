@@ -1,0 +1,60 @@
+---
+import Base from './Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Marco from '../componentes/Marco.astro'
+import Portales from '../componentes/Portales.astro'
+import RutaZonas from '../componentes/RutaZonas.astro'
+import Tira from '../componentes/Tira.astro'
+import Tips from '../componentes/Tips.astro'
+import Posters from '../componentes/Posters.astro'
+import Consulta from '../componentes/Consulta.astro'
+import { foto, titulo } from '../lib/sitio.js'
+const { c } = Astro.props
+const base = import.meta.env.BASE_URL
+const Zonas = { portales: Portales, ruta: RutaZonas, tira: Tira }[c.forma]
+// El nombre se agranda o se achica para que la línea más larga entre siempre
+const largo = Math.max(...c.titulo.map((l) => l.replace(/[[\]]/g, '').length))
+const escala = Math.min(1.4, 7.7 / largo) * (c.titulo.length > 2 ? .82 : 1)
+// La primera línea se corre a la izquierda solo si es la más corta
+const corrida = c.titulo.length > 1 && c.titulo[0].length < c.titulo[1].length ? '-9vw' : '0px'
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual={c.nombre} seccion={c.grupo === 'disney' ? 'Disney' : 'Universal'} precarga={foto(c.foto.foto).falta ? '' : foto(c.foto.foto).src}>
+  <section class:list={['parque-cabeza', `es-${c.grupo}`]} style={`--k:${escala.toFixed(3)};--dx:${corrida}`}>
+    <div class:list={['parque-escena', `lineas-${c.titulo.length}`]}>
+      <p class="volanta">{c.volanta}</p>
+      <Marco nombre={c.foto.foto} va={c.foto.va} color={c.foto.color} alt={c.foto.alt} foco={c.foto.foco} pronto />
+      <h1>{c.titulo.map((l) => <span set:html={titulo(l) + ' '} />)}</h1>
+      <span class="placa" data-sticker style="--j:3.6"><img src={`${base}stickers/${c.tag}.svg`} alt="" /></span>
+      <Sticker nombre={c.sticker} giro={-12} clase="e-1" />
+    </div>
+    <div class="ancho parque-pie">
+      <p>{c.texto}</p>
+      <a class="boton crema grande" href="#cotizar" data-destino={c.nombre}>{c.boton}</a>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="quien">
+    <div class="ancho">
+      <p class="volanta">Para quién es</p>
+      <p class="quien-texto" data-lee>{c.paraQuien}</p>
+      <h2 set:html={titulo(c.tituloZonas)} />
+    </div>
+  </section>
+
+  <Zonas zonas={c.zonas} />
+  <Tips t={c.tituloTips} tips={c.tips} propios={c.tituloTips.includes('tips')} />
+
+  <section class="paquetes">
+    <div class="ancho encabezado">
+      <p class="volanta">Paquetes</p>
+      <h2>Elegí por dónde <mark>empezar</mark></h2>
+      <p class="bajada">Cada paquete es un punto de partida. Lo ajustamos a tus fechas, a tu familia y a lo que tengas ganas de hacer.</p>
+    </div>
+    <Posters solo={c.paquetes} />
+    <Borde color="frosted" />
+  </section>
+
+  <Consulta t="Sumalo a tu [viaje]" bajada="Contanos cuándo viajás y con quién. Te ayudamos a decidir cuántos días y con qué otros parques combinarlo." elegido={c.nombre} />
+</Base>

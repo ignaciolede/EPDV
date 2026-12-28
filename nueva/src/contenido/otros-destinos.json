@@ -1,0 +1,45 @@
+{
+  "google": {
+    "titulo": "México, Nueva York, Miami y más | En Plan de Viajes",
+    "descripcion": "Hoteles y actividades en México, Nueva York, Miami, Las Vegas y otros destinos, con el asesoramiento gratis de Vero y Diego."
+  },
+  "volanta": "Otros destinos",
+  "titulo": "Hay más mundo para [conocer]",
+  "texto": "Disney y Universal son nuestra especialidad, pero no lo único que hacemos. También te ayudamos con hoteles y actividades en otros lugares.",
+  "boton": "Contanos a dónde querés ir",
+  "destinos": [
+    {
+      "nombre": "México",
+      "texto": "Riviera Maya, playa y los parques de Xcaret.",
+      "foto": "mexico",
+      "va": "Riviera Maya",
+      "color": "frosted"
+    },
+    {
+      "nombre": "Nueva York",
+      "texto": "La ciudad que nunca termina. Sola o combinada con Orlando, como la hicimos nosotros.",
+      "foto": "nueva-york",
+      "va": "Vero y Diego en Nueva York",
+      "color": "indigo"
+    },
+    {
+      "nombre": "Miami",
+      "texto": "Playa, compras y salidas. Ideal para antes o después de los parques.",
+      "foto": "miami",
+      "va": "Miami",
+      "color": "blue"
+    },
+    {
+      "nombre": "Las Vegas",
+      "texto": "Shows, hoteles increíbles y noches largas.",
+      "foto": "las-vegas",
+      "va": "Las Vegas",
+      "color": "frosted"
+    }
+  ],
+  "no": {
+    "titulo": "¿No ves tu [destino]?",
+    "texto": "Preguntanos igual. Trabajamos con hoteles y actividades en todo el mundo."
+  },
+  "cierre": "Empezá por contarnos tu [idea]"
+}

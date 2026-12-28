@@ -1,0 +1,86 @@
+{
+  "google": {
+    "titulo": "Universal Studios Florida: zonas y atracciones | En Plan de Viajes",
+    "descripcion": "Qué hay en cada zona de Universal Studios Florida: el Callejón Diagon, los Minions, los Simpson y más. Asesoramiento gratis."
+  },
+  "grupo": "universal",
+  "url": "universal-studios",
+  "nombre": "Universal Studios",
+  "volanta": "Universal Orlando Resort",
+  "titulo": [
+    "[Universal]",
+    "[Studios]",
+    "[Florida]"
+  ],
+  "texto": "El parque del cine y la televisión. Caminás por sets, te cruzás con los Minions y entrás al Callejón Diagon.",
+  "boton": "Quiero ir a Universal Studios",
+  "foto": {
+    "foto": "callejon-diagon",
+    "alt": "Una viajera en el Callejón Diagon",
+    "foco": "50% 60%"
+  },
+  "tag": "universal-studios",
+  "sticker": "wow",
+  "paraQuien": "Para toda la familia. Tiene simuladores, shows y DreamWorks Land, una zona pensada para los más chicos.",
+  "forma": "tira",
+  "tituloZonas": "Qué hay en cada [zona]",
+  "zonas": [
+    {
+      "nombre": "Minion Land",
+      "texto": "Los Minions, con dos atracciones.",
+      "foto": "minion-land",
+      "va": "Minion Land",
+      "color": "frosted"
+    },
+    {
+      "nombre": "Nueva York",
+      "texto": "La Momia y la carrera de Jimmy Fallon.",
+      "foto": "zona-nueva-york",
+      "va": "Nueva York",
+      "color": "coral"
+    },
+    {
+      "nombre": "Callejón Diagon",
+      "texto": "El banco Gringotts, las tiendas y el Expreso de Hogwarts.",
+      "foto": "callejon-diagon",
+      "foco": "50% 30%"
+    },
+    {
+      "nombre": "World Expo",
+      "texto": "Hombres de negro.",
+      "foto": "world-expo",
+      "va": "World Expo",
+      "color": "frosted"
+    },
+    {
+      "nombre": "Springfield",
+      "texto": "El mundo de los Simpson.",
+      "foto": "springfield",
+      "va": "Springfield",
+      "color": "coral"
+    },
+    {
+      "nombre": "DreamWorks Land",
+      "texto": "Shrek, Trolls y Kung Fu Panda.",
+      "foto": "dreamworks-land",
+      "va": "DreamWorks Land",
+      "color": "blue"
+    },
+    {
+      "nombre": "Hollywood",
+      "texto": "E.T. y shows en vivo.",
+      "foto": "hollywood",
+      "va": "Hollywood",
+      "color": "frosted"
+    }
+  ],
+  "tituloTips": "Para tener en [cuenta]",
+  "tips": [
+    "Combina bien con Islands of Adventure: están uno al lado del otro.",
+    "La entrada al Callejón Diagon no está a la vista. Buscala detrás de las fachadas de Londres."
+  ],
+  "paquetes": [
+    "Universal",
+    "Disney + Universal"
+  ]
+}

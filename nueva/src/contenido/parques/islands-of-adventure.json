@@ -1,0 +1,79 @@
+{
+  "google": {
+    "titulo": "Islands of Adventure: islas, atracciones y tips | En Plan de Viajes",
+    "descripcion": "Qué hay en cada isla, para quién es el parque y los tips de Vero y Diego para organizar tu día en Islands of Adventure."
+  },
+  "grupo": "universal",
+  "url": "universals-islands-of-adventure",
+  "nombre": "Islands of Adventure",
+  "volanta": "Universal Orlando Resort",
+  "titulo": [
+    "[Islands of]",
+    "[Adventure]"
+  ],
+  "texto": "Superhéroes, dinosaurios y el castillo de Hogwarts en un mismo día. Si te gustan las montañas rusas, este es tu parque.",
+  "boton": "Quiero ir a Islands of Adventure",
+  "foto": {
+    "foto": "islands-of-adventure",
+    "va": "Islands of Adventure",
+    "color": "frosted"
+  },
+  "tag": "islands-of-adventure",
+  "sticker": "no-muggles-allowed",
+  "paraQuien": "Para los que buscan adrenalina y para fans de Harry Potter y Marvel. Los más chicos tienen su lugar en Seuss Landing.",
+  "forma": "ruta",
+  "tituloZonas": "Qué hay en cada [isla]",
+  "zonas": [
+    {
+      "nombre": "Marvel Super Hero Island",
+      "texto": "La montaña rusa de Hulk y Spider-Man.",
+      "foto": "marvel-super-hero-island",
+      "va": "Marvel Super Hero Island",
+      "color": "blue"
+    },
+    {
+      "nombre": "Toon Lagoon",
+      "texto": "Atracciones de agua con Popeye y otros dibujos.",
+      "foto": "toon-lagoon",
+      "va": "Toon Lagoon",
+      "color": "frosted"
+    },
+    {
+      "nombre": "Skull Island",
+      "texto": "King Kong.",
+      "foto": "skull-island",
+      "va": "Skull Island",
+      "color": "indigo"
+    },
+    {
+      "nombre": "Jurassic Park",
+      "texto": "VelociCoaster, dinosaurios y juegos para chicos.",
+      "foto": "jurassic-park",
+      "va": "Jurassic Park",
+      "color": "coral"
+    },
+    {
+      "nombre": "Hogsmeade",
+      "texto": "El castillo de Hogwarts, la moto de Hagrid y el Expreso de Hogwarts.",
+      "foto": "hogsmeade",
+      "va": "Hogsmeade",
+      "color": "blue"
+    },
+    {
+      "nombre": "Seuss Landing",
+      "texto": "Los personajes del Dr. Seuss, para los más chicos.",
+      "foto": "seuss-landing",
+      "va": "Seuss Landing",
+      "color": "frosted"
+    }
+  ],
+  "tituloTips": "Nuestros [tips]",
+  "tips": [
+    "El Expreso de Hogwarts une este parque con Universal Studios. Para subirte necesitás la entrada que permite pasar de un parque al otro en el mismo día.",
+    "Hacé juntas las atracciones de agua y llevá ropa para cambiarte."
+  ],
+  "paquetes": [
+    "Universal",
+    "Disney + Universal"
+  ]
+}

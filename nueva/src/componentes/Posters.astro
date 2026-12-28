@@ -1,11 +1,11 @@
 ---
-// Fichas de paquetes. "solo" limita la lista a los nombres indicados.
+// Fichas de paquetes. "solo" limita la lista a los nombres indicados; "fichas" las reemplaza por otras, con su enlace.
 import Borde from './Borde.astro'
 import paquetes from '../contenido/paquetes.json'
 import { foto } from '../lib/sitio.js'
-const { solo } = Astro.props
+const { solo, fichas } = Astro.props
 const base = import.meta.env.BASE_URL
-const lista = solo ? paquetes.filter((p) => solo.includes(p.nombre)) : paquetes
+const lista = fichas ?? (solo ? paquetes.filter((p) => solo.includes(p.nombre)) : paquetes)
 ---
 <div class:list={['posters', 'ancho', `son-${lista.length}`]}>
   {lista.map((p, i) => (
@@ -20,7 +20,7 @@ const lista = solo ? paquetes.filter((p) => solo.includes(p.nombre)) : paquetes
         <h3>{p.nombre}</h3>
         <div class="poster-mas"><div>
           <p>{p.texto}</p>
-          <a class="boton azul" href="#cotizar" data-destino={p.nombre}>Quiero este viaje</a>
+          {p.va ? <a class="boton azul" {...p.va}>{p.boton}</a> : <a class="boton azul" href="#cotizar" data-destino={p.nombre}>Quiero este viaje</a>}
         </div></div>
       </div>
     </article>

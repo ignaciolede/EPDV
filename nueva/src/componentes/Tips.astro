@@ -1,0 +1,17 @@
+---
+// Placas apiladas (p. 46): cada tip se pega sobre el anterior a medida que se baja.
+import Borde from './Borde.astro'
+import Sticker from './Sticker.astro'
+import { titulo } from '../lib/sitio.js'
+const { t = 'Nuestros [tips]', tips, propios = true, sigue = 'parchment' } = Astro.props
+---
+<section class="tips">
+  <div class="ancho tips-caja">
+    <div class="tips-titulo">
+      <h2 set:html={titulo(t)} />
+      {propios && <Sticker nombre="nuestro-tip-favorito" giro={-12} clase="t-1" />}
+    </div>
+    <ol>{tips.map((x, i) => <li style={`--i:${i}`}><b class="numero" aria-hidden="true">#{i + 1}</b><p>{x}</p></li>)}</ol>
+  </div>
+  <Borde color={sigue} />
+</section>

@@ -1,0 +1,48 @@
+{
+  "google": {
+    "titulo": "Cómo trabajamos | En Plan de Viajes",
+    "descripcion": "Así planificamos tu viaje a Disney, Universal o en crucero: nos contás tu idea, te cotizamos, reservamos y te acompañamos. Asesoramiento gratis."
+  },
+  "volanta": "Cómo trabajamos",
+  "titulo": "Te acompañamos en cada [paso]",
+  "texto": "Soñar el viaje es el comienzo. Planificarlo bien, la clave. Nosotros nos ocupamos de esa parte, y el asesoramiento es gratis.",
+  "tituloPasos": "De la idea al [viaje]",
+  "pasos": [
+    {
+      "titulo": "Nos contás",
+      "texto": "A dónde querés ir, cuándo y con quién. No hace falta que tengas todo resuelto: con una idea alcanza para empezar."
+    },
+    {
+      "titulo": "Lo charlamos",
+      "texto": "Te hacemos algunas preguntas para entender qué viaje buscan. Puede ser por mensaje o por Zoom, como te quede más cómodo."
+    },
+    {
+      "titulo": "Te cotizamos",
+      "texto": "Te pasamos una propuesta pensada para ustedes. La miramos juntos y la ajustamos hasta que te cierre."
+    },
+    {
+      "titulo": "Reservamos",
+      "texto": "Cuando estamos de acuerdo, nos ocupamos de las reservas."
+    },
+    {
+      "titulo": "Te acompañamos",
+      "texto": "Te ayudamos con el paso a paso antes de salir. Durante el viaje te hacemos un seguimiento y atendemos cualquier urgencia. A la vuelta, te esperamos para que nos cuentes."
+    }
+  ],
+  "pedir": {
+    "titulo": "Lo que te vamos a [pedir]",
+    "texto": "Para escribirnos alcanza con contarnos tu idea. Cuando avancemos con la cotización, te vamos a pedir estos datos de cada persona que viaja:",
+    "datos": [
+      "Nombre completo",
+      "Fecha de nacimiento",
+      "Nacionalidad"
+    ],
+    "cierre": "Y un mail de contacto. Para reservar se suman algunos datos más, y te avisamos cuáles en ese momento."
+  },
+  "tiempo": {
+    "titulo": "Cada cosa a su [tiempo]",
+    "texto": "Cuando se planifica con mucha anticipación, no todo se puede definir de entrada. Primero dejamos firme la base del viaje. Los detalles los vemos juntos más cerca de la fecha, y te avisamos cuando llega el momento de cada uno."
+  },
+  "cierre": "¿Empezamos a [planear]?",
+  "cierreTexto": "Contanos qué viaje tenés en mente y te respondemos enseguida. No te compromete a comprar."
+}

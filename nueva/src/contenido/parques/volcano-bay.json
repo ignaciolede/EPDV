@@ -1,0 +1,64 @@
+{
+  "google": {
+    "titulo": "Volcano Bay, el parque de agua de Universal | En Plan de Viajes",
+    "descripcion": "Toboganes, playa, río lento y zonas para chicos: cómo es Volcano Bay y cómo sumarlo a tu viaje a Universal Orlando."
+  },
+  "grupo": "universal",
+  "url": "volcano-bay",
+  "nombre": "Volcano Bay",
+  "volanta": "Universal Orlando Resort",
+  "titulo": [
+    "[Volcano]",
+    "[Bay]"
+  ],
+  "texto": "Un parque de agua alrededor de un volcán. Para bajar un cambio entre parque y parque, o para tirarte por los toboganes más altos.",
+  "boton": "Quiero ir a Volcano Bay",
+  "foto": {
+    "foto": "volcano-bay",
+    "va": "Volcano Bay",
+    "color": "frosted"
+  },
+  "tag": "volcano-bay",
+  "sticker": "fan-numero-1",
+  "paraQuien": "Para familias y grupos que quieren un día de pileta en medio del viaje.",
+  "forma": "ruta",
+  "tituloZonas": "Qué hay en cada [zona]",
+  "zonas": [
+    {
+      "nombre": "El volcán",
+      "texto": "Los toboganes más intensos y Krakatau, la montaña rusa de agua.",
+      "foto": "el-volcan",
+      "va": "El volcán",
+      "color": "coral"
+    },
+    {
+      "nombre": "Wave Village",
+      "texto": "La playa y las piletas de olas.",
+      "foto": "wave-village",
+      "va": "Wave Village",
+      "color": "frosted"
+    },
+    {
+      "nombre": "River Village",
+      "texto": "El río lento y las zonas para chicos.",
+      "foto": "river-village",
+      "va": "River Village",
+      "color": "blue"
+    },
+    {
+      "nombre": "Rainforest Village",
+      "texto": "Más toboganes, gomones y un río rápido.",
+      "foto": "rainforest-village",
+      "va": "Rainforest Village",
+      "color": "indigo"
+    }
+  ],
+  "tituloTips": "Para tener en [cuenta]",
+  "tips": [
+    "Cierra por temporada. Te avisamos si va a estar abierto en tus fechas."
+  ],
+  "paquetes": [
+    "Universal",
+    "Disney + Universal"
+  ]
+}
