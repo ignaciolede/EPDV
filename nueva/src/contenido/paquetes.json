@@ -1,0 +1,6 @@
+[
+  { "nombre": "Disney", "texto": "Para vivir los parques de Walt Disney World con un plan armado y sin perderte en los detalles.", "fotos": ["personajes"], "foco": "50% 60%", "tags": ["magic-kingdom", "epcot", "hollywood-studios", "animal-kingdom"] },
+  { "nombre": "Universal", "texto": "Para fans de Harry Potter, los superhéroes y las montañas rusas.", "fotos": ["nintendo"], "foco": "40% 60%", "tags": ["epic-universe", "islands-of-adventure", "universal-studios", "volcano-bay"] },
+  { "nombre": "Disney + Universal", "texto": "Para conocer los dos en un mismo viaje, con los días bien repartidos.", "fotos": ["castillo", "hogwarts"], "foco": "50% 40%", "tags": ["magic-kingdom", "universal-park-to-park"] },
+  { "nombre": "Cruceros", "texto": "Para navegar con Disney u otras compañías y tener todo en un solo lugar.", "fotos": [], "foco": "", "tags": ["crucero"] }
+]

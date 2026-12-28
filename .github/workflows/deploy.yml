@@ -35,6 +35,14 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Versión nueva, visible en /EPDV/nueva/ sin tocar la anterior
+      - name: Build versión nueva
+        working-directory: nueva
+        run: |
+          npm ci
+          npm run build
+          mv dist ../dist/nueva
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

@@ -1,0 +1,14 @@
+---
+// Mapa como marco (p. 25). Son tres pliegues: cada foto nueva aparece al darlos vuelta.
+const { fotos, clase = '' } = Astro.props
+const base = import.meta.env.BASE_URL
+const datos = fotos.map((f) => ({ src: f.foto ? `${base}fotos/${f.foto}.webp` : f.src, foco: f.foco || '50% 50%', alt: f.alt ?? '' }))
+---
+<div class:list={['mapa', clase]} data-mapa={JSON.stringify(datos)} role="img" aria-label={datos[0].alt}>
+  {[0, 1, 2].map((i) => (
+    <div class="pliegue" style={`--i:${i}`}>
+      <div class="cara frente" style={`clip-path:url(#pliegue-${i})`}><img src={datos[0].src} alt="" style={`object-position:${datos[0].foco}`} draggable="false" /></div>
+      <div class="cara dorso" style={`clip-path:url(#pliegue-${i})`}><img alt="" draggable="false" /></div>
+    </div>
+  ))}
+</div>

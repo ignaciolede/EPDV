@@ -1,0 +1,8 @@
+[
+  { "nombre": "Disney", "texto": "Los cuatro parques de Orlando. También California y París.", "enlace": "Conocer Disney", "foto": "castillo", "foco": "50% 40%", "tags": ["magic-kingdom", "epcot", "hollywood-studios", "animal-kingdom"] },
+  { "nombre": "Universal", "texto": "Epic Universe, Islands of Adventure, Universal Studios y Volcano Bay.", "enlace": "Conocer Universal", "foto": "hogwarts", "foco": "50% 45%", "tags": ["epic-universe", "islands-of-adventure", "universal-studios", "volcano-bay"] },
+  { "nombre": "Cruceros", "texto": "Disney, MSC, Royal Caribbean, Virgin, Carnival y Celebrity.", "enlace": "Ver cruceros", "foto": "", "foco": "", "tags": ["crucero"] },
+  { "nombre": "Alojamiento", "texto": "Dentro de los parques, cerca o en cualquier otro destino.", "enlace": "Ver dónde alojarse", "foto": "hotel-andy", "foco": "50% 40%", "tags": ["check-in", "check-out"] },
+  { "nombre": "Entradas", "texto": "Si ya tenés hotel, te ayudamos con los tickets.", "enlace": "Ver entradas", "foto": "epcot", "foco": "50% 50%", "tags": ["epcot", "universal-park-to-park"] },
+  { "nombre": "Otros destinos", "texto": "México, Nueva York, Miami, Las Vegas y más.", "enlace": "Ver destinos", "foto": "", "foco": "", "tags": ["miami", "new-york"] }
+]

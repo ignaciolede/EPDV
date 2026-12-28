@@ -1,0 +1,10 @@
+{
+  "texto": "Somos Vero y Diego. Planificamos tu viaje a Disney, Universal o en crucero, y te acompañamos antes, durante y después. El asesoramiento es gratis.",
+  "fotos": [
+    { "foto": "vero-diego-hollywood", "alt": "Vero y Diego en la entrada de Hollywood Studios", "foco": "50% 30%", "sticker": "vero-y-diego" },
+    { "foto": "castillo", "alt": "El castillo de Magic Kingdom", "foco": "50% 40%", "sticker": "nos-vimos-en-disney" },
+    { "foto": "nintendo", "alt": "Super Nintendo World", "foco": "50% 60%", "sticker": "wow" },
+    { "foto": "vero-diego-japon", "alt": "Vero y Diego en el pabellón de Japón, en Epcot", "foco": "50% 45%", "sticker": "where-fans-come-true" },
+    { "foto": "hogwarts", "alt": "El cartel del Hogwarts Express", "foco": "50% 45%", "sticker": "no-muggles-allowed" }
+  ]
+}

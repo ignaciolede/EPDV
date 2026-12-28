@@ -1,0 +1,6 @@
+---
+// Sticker del manual (p. 25). Se pega al entrar en pantalla y se puede mover con el dedo o el mouse.
+const { nombre, clase = '', giro = 0, fijo = false } = Astro.props
+const base = import.meta.env.BASE_URL
+---
+<span class:list={['sticker', clase]} style={`--giro:${giro}deg`} data-sticker data-mueve={fijo ? undefined : ''} aria-hidden="true"><img src={`${base}stickers/${nombre}.svg`} alt="" draggable="false" /></span>
