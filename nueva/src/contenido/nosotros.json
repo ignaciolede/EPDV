@@ -1,0 +1,31 @@
+{
+  "google": { "titulo": "Quiénes somos: Vero y Diego | En Plan de Viajes", "descripcion": "Somos Vero y Diego, agentes de viajes autorizados por Magic Holidays y especializados en Disney y Universal. Conocé nuestra historia." },
+  "volanta": "Nosotros",
+  "titulo": "Elegimos estar a tu [lado]",
+  "texto": "Somos Verónica Cirigliano y Diego Lederhos, pero nos podés decir Vero y Diego. Planificamos viajes a Disney, Universal y en crucero, y los vivimos con la misma emoción que vos.",
+  "foto": { "foto": "vero-diego-entrada", "alt": "Vero y Diego en la entrada de Hollywood Studios", "foco": "30% 20%" },
+  "tituloHistoria": "Así empezó la [magia]",
+  "historia": [
+    { "anio": "1999", "titulo": "La luna de miel", "texto": "Nos casamos y viajamos a Walt Disney World. Allí comenzó la magia.", "foto": "historia-1999", "va": "La luna de miel, 1999", "color": "frosted" },
+    { "anio": "2014", "titulo": "El viaje en familia", "texto": "Volvimos con nuestros hijos para festejar los 15 de la mayor. Fueron meses de presupuestos, averiguaciones y organización. Fue un antes y un después.", "foto": "historia-2014", "va": "El viaje en familia, 2014", "color": "indigo" },
+    { "anio": "2017", "titulo": "Otra vez Orlando", "texto": "Queríamos conocer lo que nos había faltado y repetir lo que más nos gustó.", "foto": "historia-2017", "va": "Orlando, 2017", "color": "parchment" },
+    { "anio": "2019", "titulo": "Nace En Plan de Viajes", "texto": "Ese año volvimos a Orlando y sumamos Nueva York. Y lo que aprendimos organizando nuestros viajes empezó a ser una forma de ayudar a otros con los suyos.", "foto": "historia-2019", "va": "Nueva York, 2019", "color": "indigo" },
+    { "anio": "Hoy", "titulo": "", "texto": "Somos agentes de viajes autorizados por Magic Holidays, especializados en Disney y Universal, y acompañamos a viajeros de habla hispana de distintos países.", "foto": "vero-diego-hollywood", "alt": "Vero y Diego en Hollywood Studios", "foco": "50% 30%" }
+  ],
+  "tituloValores": "Lo que vas a [encontrar]",
+  "valores": [
+    { "nombre": "Cercanos", "texto": "Hablás siempre con nosotros. Te escuchamos y te respondemos como personas.", "sticker": "nos-vimos-en-disney" },
+    { "nombre": "Profesionales", "texto": "Nos capacitamos y conocemos los destinos de primera mano.", "sticker": "aprobado" },
+    { "nombre": "Claros", "texto": "Te explicamos cada paso, sin vueltas.", "sticker": "hacks" },
+    { "nombre": "Apasionados", "texto": "Nos encanta lo que hacemos, y se nota.", "sticker": "i-love-magic" }
+  ],
+  "respaldo": { "titulo": "No estamos [solos]", "texto": "Trabajamos con Magic Holidays, una agencia de viajes de Estados Unidos. Somos sus agentes autorizados. Vos hablás con nosotros de principio a fin, con el respaldo de la agencia detrás.", "dato": "IATA 00500775" },
+  "manifiesto": [
+    "En un mundo lleno de opciones, nosotros elegimos estar a tu lado.",
+    "Para que no te pierdas en la información ni en los detalles. Para que tu viaje no empiece en el avión, sino en el momento en que lo soñás. Para que no sientas que viajás solo, ni siquiera antes de partir.",
+    "En Plan de Viajes no solo asesora: contagia entusiasmo, organiza con precisión y hace de cada paso una experiencia memorable. Porque detrás de cada itinerario hay una historia que merece ser vivida sin estrés y con emoción.",
+    "Convertimos viajeros en fans. Y viajes soñados, en viajes vividos."
+  ],
+  "cierre": "Ahora contanos de [vos]",
+  "cierreTexto": "¿Qué viaje estás soñando? Escribinos y lo empezamos a planear."
+}

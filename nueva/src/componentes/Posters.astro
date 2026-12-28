@@ -1,0 +1,28 @@
+---
+// Fichas de paquetes. "solo" limita la lista a los nombres indicados.
+import Borde from './Borde.astro'
+import paquetes from '../contenido/paquetes.json'
+import { foto } from '../lib/sitio.js'
+const { solo } = Astro.props
+const base = import.meta.env.BASE_URL
+const lista = solo ? paquetes.filter((p) => solo.includes(p.nombre)) : paquetes
+---
+<div class:list={['posters', 'ancho', `son-${lista.length}`]}>
+  {lista.map((p, i) => (
+    <article class:list={['poster', { activo: i === 0 }]} style={`--n:${i}`} data-poster>
+      <div class:list={['poster-foto', { doble: p.fotos.length > 1, mar: !p.fotos.length }]}>
+        {p.fotos.map((f) => <img src={foto(f).src} alt="" loading="lazy" style={`object-position:${p.foco}`} />)}
+        {!p.fotos.length && <><img class="barco" src={`${base}stickers/crucero.svg`} alt="" /><i class="ola a"></i><i class="ola b"></i></>}
+      </div>
+      {p.fotos.length > 0 && <div class="placas">{p.tags.map((t, j) => <span class="placa" style={`--j:${j}`}><img src={`${base}stickers/${t}.svg`} alt={t.replaceAll('-', ' ')} loading="lazy" /></span>)}</div>}
+      <div class="zocalo">
+        <Borde color="parchment" />
+        <h3>{p.nombre}</h3>
+        <div class="poster-mas"><div>
+          <p>{p.texto}</p>
+          <a class="boton azul" href="#cotizar" data-destino={p.nombre}>Quiero este viaje</a>
+        </div></div>
+      </div>
+    </article>
+  ))}
+</div>

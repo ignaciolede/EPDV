@@ -1,0 +1,42 @@
+---
+// Consulta: arma el mensaje de WhatsApp. "elegido" deja marcado el destino de la página; si es un parque, se suma a la lista.
+import Borde from './Borde.astro'
+import sitio from '../contenido/sitio.json'
+import { titulo } from '../lib/sitio.js'
+const {
+  t = 'Contanos qué viaje [soñás]',
+  bajada = 'Dejanos estos datos y te respondemos enseguida. Es gratis y no te compromete a comprar.',
+  boton = 'Cotizar mi viaje',
+  elegido = '',
+} = Astro.props
+const wa = `https://wa.me/${sitio.whatsapp}`
+const lista = ['Disney', 'Universal', 'Disney + Universal', 'Cruceros', 'Alojamiento', 'Entradas', 'Otros destinos']
+const destinos = !elegido || lista.includes(elegido) ? lista : [elegido, ...lista]
+---
+<section class="cotizar" id="cotizar">
+  <div class="ancho cotizar-caja">
+    <div class="encabezado">
+      <p class="volanta">Cotizar mi viaje</p>
+      <h2 set:html={titulo(t)} />
+      <p class="bajada">{bajada}</p>
+      <p class="globo" aria-live="off"></p>
+    </div>
+    <form id="consulta" data-wa={wa} novalidate>
+      <fieldset>
+        <legend>¿A dónde querés viajar?</legend>
+        <div class="opciones">{destinos.map((d) => <label><input type="radio" name="destino" value={d} checked={d === elegido} required /><span>{d}</span></label>)}</div>
+      </fieldset>
+      <label class="campo"><span>¿Cuándo, más o menos?</span><input id="cuando" name="cuando" required /></label>
+      <div class="campo contador"><span id="l-adultos">¿Cuántos adultos?</span><div role="group" aria-labelledby="l-adultos"><button type="button" data-suma="-1" aria-label="Un adulto menos">−</button><output id="adultos">2</output><button type="button" data-suma="1" aria-label="Un adulto más">+</button></div></div>
+      <label class="campo todo"><span>¿Viajan chicos? ¿Qué edades tienen?</span><input id="chicos" name="chicos" /></label>
+      <label class="campo"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="name" required /></label>
+      <label class="campo"><span>País</span><input id="pais" name="pais" autocomplete="country-name" required /></label>
+      <label class="campo"><span>Mail</span><input id="mail" name="mail" type="email" autocomplete="email" required /></label>
+      <label class="campo"><span>WhatsApp</span><input id="tel" name="tel" type="tel" autocomplete="tel" required /></label>
+      <p class="error" role="alert" hidden></p>
+      <button class="boton azul grande" type="submit">{boton}</button>
+      <a class="enlace" href={wa}>Prefiero escribirles por WhatsApp</a>
+    </form>
+  </div>
+  <Borde color="blue" />
+</section>

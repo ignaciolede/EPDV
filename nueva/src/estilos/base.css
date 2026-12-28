@@ -28,11 +28,11 @@ button, input { font: inherit; color: inherit }
 section { position: relative }
 main { overflow-x: clip }
 
-h1, h2, .poster h3, .oferta-lista button, .razones dt, .pasos h3, .oferta-placa h3, .pie-frase, .menu nav a {
+h1, h2, h3, .oferta-lista button, .razones dt, .pie-frase, .menu nav a, .anio, .valores dt, .buscas dt, .manifiesto .remate {
   font-family: 'Roc Condensed', Impact, sans-serif; font-weight: 700; text-transform: uppercase; line-height: .96; letter-spacing: -.005em; text-wrap: balance;
 }
 h2 { font-size: clamp(46px, 13vw, 104px) }
-.volanta, .boton, .barra-nav a, summary, legend, .campo > span, figcaption b, .fecha, .numero {
+.volanta, .boton, .barra-nav a, .barra-nav button, summary, legend, .campo > span, figcaption b, .fecha, .numero {
   font-family: Roc, Arial, sans-serif; font-weight: 700; text-transform: uppercase;
 }
 .volanta { font-size: 15px; line-height: 1.2; margin-bottom: 14px }
@@ -89,8 +89,13 @@ mark::before { content: ''; position: absolute; inset: -.08em -.02em -.04em; z-i
 .menu { position: fixed; inset: var(--alto-barra) 0 0; z-index: 19; background: var(--blue); color: var(--parchment); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; text-align: center; padding: 24px; clip-path: inset(0 0 100%); visibility: hidden; transition: clip-path .5s var(--sale), visibility 0s .5s }
 .abierto .menu { clip-path: inset(0); visibility: visible; transition: clip-path .5s var(--sale) }
 .abierto { overflow: hidden }
-.menu nav { display: grid; gap: 10px }
-.menu nav a { font-size: clamp(38px, 11.5vw, 60px); text-decoration: none; padding: 4px 12px }
+.menu { overflow-y: auto }
+.menu nav { display: grid; gap: 22px }
+.menu nav a { text-decoration: none; padding: 3px 12px; display: block; width: max-content; margin-inline: auto }
+.menu-destinos a { font-size: min(11.5vw, 7svh, 58px) }
+.menu-resto { display: grid; grid-template-columns: auto auto; gap: 4px 10px; justify-content: center }
+.menu-resto a { font-size: min(6vw, 3.8svh, 30px); padding-block: 9px !important }
+.menu nav a[aria-current] { background: var(--parchment); color: var(--blue); border-radius: 8px }
 .menu nav a:active { background: var(--parchment); color: var(--blue); border-radius: 8px }
 .menu-wa { font-weight: 700 }
 
@@ -272,8 +277,17 @@ form .enlace { text-align: center }
 .pie-frase { font-size: clamp(34px, 9.4vw, 56px); text-align: center }
 .pie-contacto { margin-top: 24px; display: grid; gap: 4px; justify-items: center; font-weight: 700 }
 .pie-contacto a { display: block; padding-block: 8px; overflow-wrap: anywhere }
+.pie-paginas { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; font-size: 15px }
+.pie-paginas a { padding-block: 8px }
 .pie-legal { font-size: 14px; text-align: center }
 .aviso { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 50; background: var(--indigo); color: var(--parchment); border: 2px solid var(--parchment); padding: 14px 20px; border-radius: 14px; font-weight: 700; font-size: 15px; width: max-content; max-width: calc(100% - 32px) }
+
+/* Marcos a la espera de su foto: dicen qué va */
+.marco, .recta { position: relative }
+.falta { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: var(--parchment); color: var(--indigo); font-size: 13px; font-weight: 700; line-height: 1.25; text-align: center; padding: 6px 12px; border-radius: 8px; width: max-content; max-width: 70%; z-index: 1 }
+.falta:empty { display: none }
+.falta::before { content: 'Foto: ' }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 
 /* Tablet y compu */
 @media (min-width: 600px) and (max-width: 899px) {
@@ -292,14 +306,19 @@ form .enlace { text-align: center }
   .barra .solo-celu, .hambur { display: none }
   .barra .solo-compu { display: block; height: 34px }
   .barra-nav { display: flex; gap: clamp(14px, 1.9vw, 28px) }
-  .barra-nav a { font-size: 14px; text-decoration: none; padding-block: 12px; border-bottom: 3px solid transparent; transition: border-color .2s; white-space: nowrap }
-  .barra-nav a:hover { border-color: currentColor }
+  .barra-nav > a, .desplega button { font-size: 14px; line-height: 1.5; text-decoration: none; padding: 12px 0; background: none; border: 0; border-bottom: 3px solid transparent; transition: border-color .2s; white-space: nowrap; cursor: pointer; color: inherit }
+  .barra-nav > a:is(:hover, [aria-current]), .desplega button:hover, .desplega:has([aria-current]) button { border-color: currentColor }
+  .desplega { position: relative }
+  .desplega-lista { position: absolute; top: 100%; left: -22px; width: max-content; background: var(--indigo); color: var(--parchment); border-radius: 18px; padding: 16px 12px; display: grid; visibility: hidden; clip-path: inset(0 0 100% round 18px); transition: clip-path .35s var(--sale), visibility 0s .35s }
+  .desplega.abre .desplega-lista { visibility: visible; clip-path: inset(0 round 18px); transition: clip-path .35s var(--sale) }
+  .desplega-lista a { font-family: 'Roc Condensed', Impact, sans-serif; font-size: 34px; line-height: 1; text-decoration: none; padding: 7px 14px 4px; border-radius: 8px; white-space: nowrap }
+  .desplega-lista a:is(:hover, :focus-visible, [aria-current]) { background: var(--parchment); color: var(--blue) }
 
   .portada-caja { width: min(1360px, 100% - 80px); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 40px; padding-block: 24px clamp(70px, 6.5vw, 120px); align-content: center }
   h1 { font-size: min(12.6vw, 18.6svh, 210px); line-height: .88 }
   .portada-mapa { grid-area: 1 / 2 / 4 / 3; align-self: center; height: min(76svh, 47vw, 720px); max-height: none; margin: 0 -10px 0 -90px }
   .portada-mapa .mapa { cursor: pointer }
-  h1 { z-index: 2; pointer-events: none; white-space: nowrap }
+  .portada h1 { z-index: 2; pointer-events: none; white-space: nowrap }
   .portada-stickers { left: -4%; bottom: 7%; width: 44%; max-width: 260px }
   .p-fan { width: 27%; right: -3%; top: 3%; bottom: auto }
   .portada-texto { margin-top: 26px }
@@ -381,9 +400,10 @@ form .enlace { text-align: center }
   .pie-logo { width: 100% }
   .pie-frase { text-align: left; font-size: clamp(44px, 4.9vw, 70px) }
   .pie-contacto { display: flex; gap: 0 30px; flex-wrap: wrap }
+  .pie-paginas { justify-content: flex-start }
   .pie-legal { grid-column: 1 / -1; text-align: left }
 }
-@media (min-width: 900px) and (max-width: 1120px) { .barra-nav a:last-child, .barra-nav a:nth-child(4) { display: none } }
+@media (min-width: 900px) and (max-width: 1120px) { .barra-nav > a:nth-child(n + 4) { display: none } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

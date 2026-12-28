@@ -1,0 +1,123 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Mapa from '../componentes/Mapa.astro'
+import Marco from '../componentes/Marco.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/alojamiento.json'
+import { enlace, foto, titulo } from '../lib/sitio.js'
+const base = import.meta.env.BASE_URL
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Alojamiento" precarga={foto(c.fotos[0].foto).src}>
+  <section class="hotel-cabeza">
+    <div class="ancho hotel-caja">
+      <div class="hotel-titulo">
+        <p class="volanta">{c.volanta}</p>
+        <h1 set:html={titulo(c.titulo)} />
+      </div>
+      <div class="hotel-mapa" data-rota>
+        <Mapa fotos={c.fotos} />
+        <div class="portada-stickers" aria-hidden="true">
+          {c.fotos.map((f, i) => <img class:list={[{ puesto: i === 0 }]} src={`${base}stickers/${f.sticker}.svg`} alt="" draggable="false" />)}
+        </div>
+      </div>
+      <div class="hotel-texto">
+        <p>{c.texto}</p>
+        <a class="boton azul grande" href="#cotizar" data-destino="Alojamiento">{c.boton}</a>
+      </div>
+    </div>
+    <Borde color="blue" />
+  </section>
+
+  <section class="elegir" data-elegir>
+    <div class="ancho elegir-caja">
+      <h2 set:html={titulo(c.elegir.titulo)} />
+      <div class="elegir-lista">
+        <p class="volanta">{c.elegir.pregunta}</p>
+        {c.elegir.opciones.map((o, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><span>{o.si}</span></button>)}
+      </div>
+      <div class="elegir-mapa" aria-live="polite">
+        {c.elegir.opciones.map((o, i) => (
+          <div class:list={['placa-mapa', { activo: i === 0 }]}>
+            <h3>{o.nombre}</h3>
+            <p class="elegir-si">{o.si}</p>
+            <a class="enlace" href={o.ancla}>{o.ancla === '#cotizar' ? 'Cotizar mi viaje' : 'Ver los detalles'}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="tipos" id="hoteles-disney">
+    <div class="ancho encabezado">
+      <h2 set:html={titulo(c.disney.titulo)} />
+      <p class="bajada">{c.disney.texto}</p>
+    </div>
+    <ul class="tipos-tira" tabindex="0" aria-label="Tipos de hoteles de Disney">
+      {c.disney.tipos.map((t, i) => (
+        <li style={`--i:${i}`}>
+          <Marco nombre={t.foto} va={t.va} color={t.color} foco={t.foco} alt={t.alt} forma="recta" />
+          <h3>{t.nombre}</h3>
+          <p>{t.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="ancho beneficios">
+      <h3>{c.disney.tituloBeneficios}</h3>
+      <ul>{c.disney.beneficios.map((b) => <li>{b}</li>)}</ul>
+      <Sticker nombre="home-disney" giro={7} clase="h-1" />
+    </div>
+    <Borde color="indigo" />
+  </section>
+
+  <section class="buscas" id="hoteles-universal">
+    <div class="ancho">
+      <div class="encabezado">
+        <h2 set:html={titulo(c.universal.titulo)} />
+        <p class="bajada">{c.universal.texto}</p>
+      </div>
+      <dl>
+        {c.universal.opciones.map((o) => (
+          <div>
+            <dt><small>{c.universal.si}</small>{o.si}</dt>
+            <dd><small>{c.universal.mira}</small>{o.mira}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="buscas-cierre">{c.universal.cierre}</p>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="dupla" id="fuera">
+    <div class="ancho dupla-caja">
+      <article>
+        <Marco nombre="hotel-orlando" va="Un hotel en Orlando" color="frosted" forma="recta" />
+        <h2>{c.fuera.titulo}</h2>
+        <p>{c.fuera.texto}</p>
+      </article>
+      <article>
+        <Marco nombre="hotel-otros-destinos" va="Nueva York o Miami" color="blue" forma="recta" />
+        <h2>{c.otros.titulo}</h2>
+        <p>{c.otros.texto}</p>
+        <p class="dupla-enlaces"><a class="enlace" {...enlace('Otros destinos')}>Ver destinos</a></p>
+        <Sticker nombre="miami" giro={-7} clase="d-1" />
+        <Sticker nombre="new-york" giro={5} clase="d-2" />
+      </article>
+    </div>
+    <Borde color="coral" />
+  </section>
+
+  <section class="pensar">
+    <div class="ancho"><h2 set:html={titulo(c.pensar.titulo)} /></div>
+    <ul class="pensar-tira" tabindex="0" aria-label={c.pensar.titulo.replace(/[[\]]/g, '')}>
+      {c.pensar.puntos.map((p, i) => <li class="placa-mapa" style={`--i:${i}`}>{p}</li>)}
+    </ul>
+    <Borde color="frosted" />
+  </section>
+
+  <Consulta t={c.cierre} elegido="Alojamiento" />
+  <script>import '../scripts/alojamiento.js'</script>
+</Base>

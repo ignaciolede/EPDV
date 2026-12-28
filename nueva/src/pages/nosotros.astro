@@ -1,0 +1,85 @@
+---
+import Base from '../plantillas/Base.astro'
+import Borde from '../componentes/Borde.astro'
+import Sticker from '../componentes/Sticker.astro'
+import Mapa from '../componentes/Mapa.astro'
+import Firma from '../componentes/Firma.astro'
+import Consulta from '../componentes/Consulta.astro'
+import c from '../contenido/nosotros.json'
+import { foto, titulo } from '../lib/sitio.js'
+const fondo = foto(c.foto.foto, c.foto)
+const TIRA = ['H', 'O', 'Y', ''] // última figura de cada rueda del contador: forman HOY
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Nosotros" precarga={fondo.src}>
+  <section class="cabeza con-zocalo">
+    <div class="cabeza-foto"><img src={fondo.src} alt={fondo.alt} style={`object-position:${fondo.foco}`} /></div>
+    <div class="cabeza-zocalo">
+      <Borde color="parchment" />
+      <Sticker nombre="vero-y-diego" giro={-7} clase="v-1" />
+      <div class="ancho">
+        <div>
+          <p class="volanta">{c.volanta}</p>
+          <h1 set:html={titulo(c.titulo)} />
+        </div>
+        <p>{c.texto}</p>
+      </div>
+    </div>
+    <Borde color="blue" />
+  </section>
+
+  <section class="historia" style={`--n:${c.historia.length}`} data-historia>
+    <div class="historia-fija">
+      <div class="ancho historia-caja">
+        <h2 set:html={titulo(c.tituloHistoria)} />
+        <div class="anio" aria-hidden="true">
+          {[0, 1, 2, 3].map((k) => <span class="rueda" data-rueda><i>{[...'0123456789', TIRA[k]].map((d) => <b>{d}</b>)}</i></span>)}
+        </div>
+        <Mapa fotos={c.historia} />
+        <ol>
+          {c.historia.map((h, i) => (
+            <li class:list={[{ activo: i === 0 }]} data-anio={h.anio}>
+              <h3><span class="solo-lector">{h.anio}. </span>{h.titulo}</h3>
+              <p>{h.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="valores">
+    <div class="ancho">
+      <h2 set:html={titulo(c.tituloValores)} />
+      <dl>
+        {c.valores.map((v, i) => (
+          <div>
+            <dt>{v.nombre}</dt><dd>{v.texto}</dd>
+            <Sticker nombre={v.sticker} giro={[8, -7, 10, -6][i]} />
+          </div>
+        ))}
+      </dl>
+    </div>
+    <Borde color="coral" />
+  </section>
+
+  <section class="respaldan">
+    <div class="ancho respaldan-caja">
+      <h2 set:html={titulo(c.respaldo.titulo)} />
+      <p>{c.respaldo.texto}</p>
+      <p class="iata" data-sticker>{c.respaldo.dato}</p>
+    </div>
+    <Borde color="indigo" />
+  </section>
+
+  <section class="manifiesto">
+    <div class="ancho">
+      {c.manifiesto.map((p, i) => <p class:list={[{ remate: i === c.manifiesto.length - 1 }]} data-lee>{p}</p>)}
+      <Firma />
+    </div>
+    <Borde color="frosted" />
+  </section>
+
+  <Consulta t={c.cierre} bajada={c.cierreTexto} />
+  <script>import '../scripts/nosotros.js'</script>
+</Base>

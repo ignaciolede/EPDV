@@ -1,0 +1,14 @@
+---
+// Un solo mapa con dos mundos: los pliegues alternan entre las dos fotos y se van dando vuelta de a uno.
+import { foto } from '../lib/sitio.js'
+const { a, b } = Astro.props
+const [fa, fb] = [foto(a.foto, a), foto(b.foto, b)]
+---
+<div class="mapa mezcla" data-mezcla aria-hidden="true">
+  {[0, 1, 2].map((i) => (
+    <div class="pliegue" style={`--i:${i};--giros:${i % 2}`}>
+      <div class="cara frente" style={`clip-path:url(#pliegue-${i})`}><img src={fa.src} alt="" loading="lazy" style={`object-position:${fa.foco}`} /></div>
+      <div class="cara dorso" style={`clip-path:url(#pliegue-${i})`}><img src={fb.src} alt="" loading="lazy" style={`object-position:${fb.foco}`} /></div>
+    </div>
+  ))}
+</div>

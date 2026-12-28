@@ -1,0 +1,106 @@
+---
+import Base from '../../plantillas/Base.astro'
+import Borde from '../../componentes/Borde.astro'
+import Sticker from '../../componentes/Sticker.astro'
+import Marco from '../../componentes/Marco.astro'
+import Mezcla from '../../componentes/Mezcla.astro'
+import Consulta from '../../componentes/Consulta.astro'
+import c from '../../contenido/universal.json'
+import { enlace, foto, titulo } from '../../lib/sitio.js'
+const base = import.meta.env.BASE_URL
+const fondo = foto(c.foto.foto, c.foto)
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual="Universal" precarga={fondo.src}>
+  <section class="cabeza con-placa">
+    <div class="cabeza-foto">
+      <img src={fondo.src} alt={fondo.alt} style={`object-position:${fondo.foco}`} />
+      <div class="cabeza-placa">
+        <div class="placa-mapa">
+          <p class="volanta">{c.volanta}</p>
+          <h1>{c.titulo.map((l) => <span set:html={titulo(l) + ' '} />)}</h1>
+        </div>
+        <Sticker nombre="fan-numero-1" giro={9} clase="c-1" />
+        <Sticker nombre="no-muggles-allowed" giro={-9} clase="c-2" />
+      </div>
+    </div>
+    <div class="cabeza-zocalo">
+      <Borde color="parchment" />
+      <div class="ancho">
+        <p>{c.texto}</p>
+        <a class="boton azul grande" href="#cotizar" data-destino="Universal">{c.boton}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="parques">
+    <div class="ancho parques-dias">
+      <h2 set:html={titulo(c.dias.titulo)} />
+      <p class="bajada">{c.dias.texto}</p>
+    </div>
+    <ul class="ancho parques-lista" aria-label="Los parques">
+      {c.parques.map((p, i) => (
+        <li>
+          <a {...enlace(p.nombre)}>
+            <div class="parque-foto">
+              <Marco nombre={p.foto} va={p.va} color={p.color} foco={p.foco} />
+              <span class="placa" data-sticker style={`--j:${i % 2 ? 2.6 : .4}`}><img src={`${base}stickers/${p.tag}.svg`} alt="" /></span>
+            </div>
+            <div class="parque-texto"><h3>{p.nombre}</h3><p>{p.texto}</p><span class="enlace">Conocer el parque</span></div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <Borde color="indigo" />
+  </section>
+
+  <section class="potter">
+    <div class="ancho">
+      <h2 set:html={titulo(c.potter.titulo)} />
+      <ol class="potter-paradas">
+        {c.potter.paradas.map((p, i) => (
+          <li>
+            <Marco nombre={p.foto} va={p.va} color={p.color} foco={p.foco} />
+            <span class="placa" data-sticker style={`--j:${[.2, 2.4, .8][i]}`}><img src={`${base}stickers/${p.tag}.svg`} alt="" /></span>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="potter-cierre">{c.potter.cierre}</p>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="dupla">
+    <div class="ancho dupla-caja">
+      <article>
+        <Marco nombre="citywalk" va="CityWalk" color="blue" forma="recta" />
+        <h2>{c.citywalk.titulo}</h2>
+        <p>{c.citywalk.texto}</p>
+        <Sticker nombre="compras" giro={-7} clase="d-1" />
+      </article>
+      <article>
+        <Marco nombre="hotel-universal" va="Un hotel de Universal" color="frosted" forma="recta" />
+        <h2>{c.alojarse.titulo}</h2>
+        <p>{c.alojarse.texto}</p>
+        <p class="dupla-enlaces"><a class="enlace" {...enlace('Alojamiento')}>Ver dónde alojarse</a> <a class="enlace" {...enlace('Entradas')}>Ver entradas</a></p>
+        <Sticker nombre="check-in" giro={6} clase="d-1" />
+      </article>
+    </div>
+    <Borde color="coral" />
+  </section>
+
+  <section class="mundos">
+    <div class="ancho mundos-caja">
+      <Mezcla a={{ foto: 'castillo', foco: '50% 40%' }} b={{ foto: 'hogwarts', foco: '50% 45%' }} />
+      <div>
+        <p class="volanta">{c.combinalo.volanta}</p>
+        <h2 set:html={titulo(c.combinalo.titulo)} />
+        <p class="bajada">{c.combinalo.texto}</p>
+        <a class="boton crema-coral grande" href="#cotizar" data-destino="Disney + Universal">Cotizar mi viaje</a>
+      </div>
+    </div>
+    <Borde color="frosted" />
+  </section>
+
+  <Consulta t={c.cierre} elegido="Universal" />
+</Base>

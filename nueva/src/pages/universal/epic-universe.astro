@@ -1,0 +1,75 @@
+---
+import Base from '../../plantillas/Base.astro'
+import Borde from '../../componentes/Borde.astro'
+import Sticker from '../../componentes/Sticker.astro'
+import Marco from '../../componentes/Marco.astro'
+import Posters from '../../componentes/Posters.astro'
+import Consulta from '../../componentes/Consulta.astro'
+import c from '../../contenido/parques/epic-universe.json'
+import { foto, titulo } from '../../lib/sitio.js'
+const base = import.meta.env.BASE_URL
+const zonas = c.zonas.map((z) => ({ ...z, f: foto(z.foto, z) }))
+---
+<Base titulo={c.google.titulo} descripcion={c.google.descripcion} actual={c.nombre} precarga={foto(c.foto.foto).src}>
+  <section class="parque-cabeza">
+    <div class="parque-escena">
+      <p class="volanta">{c.volanta}</p>
+      <Marco nombre={c.foto.foto} alt={c.foto.alt} foco={c.foto.foco} pronto />
+      <h1>{c.titulo.map((l) => <span set:html={titulo(l) + ' '} />)}</h1>
+      <span class="placa" data-sticker style="--j:3.6"><img src={`${base}stickers/epic-universe.svg`} alt="" /></span>
+      <Sticker nombre="wow" giro={-12} clase="e-1" />
+    </div>
+    <div class="ancho parque-pie">
+      <p>{c.texto}</p>
+      <a class="boton crema grande" href="#cotizar" data-destino={c.nombre}>{c.boton}</a>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="quien">
+    <div class="ancho">
+      <p class="volanta">Para quién es</p>
+      <p class="quien-texto" data-lee>{c.paraQuien}</p>
+      <h2 set:html={titulo(c.tituloZonas)} />
+    </div>
+  </section>
+
+  <section class="portales" style={`--n:${zonas.length}`} data-portales>
+    <div class="portales-fijo">
+      {zonas.map((z, i) => (
+        <article class="mundo" style={`--i:${i}`}>
+          <div class="mundo-foto">
+            <img src={z.f.src} alt={z.f.alt} loading={i > 1 ? 'lazy' : 'eager'} style={`object-position:${z.f.foco}`} />
+            {z.f.falta && <span class="falta">{z.f.falta}</span>}
+          </div>
+          <div class="mundo-zocalo">
+            <Borde color="parchment" />
+            <div class="ancho"><h3>{z.nombre}</h3><p>{z.texto}</p></div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <Borde color="indigo" />
+  </section>
+
+  <section class="tips">
+    <div class="ancho tips-caja">
+      <h2 set:html={titulo(c.tituloTips)} />
+      <ol>{c.tips.map((t, i) => <li><b class="numero" aria-hidden="true">#{i + 1}</b><p>{t}</p></li>)}</ol>
+    </div>
+    <Borde color="parchment" />
+  </section>
+
+  <section class="paquetes">
+    <div class="ancho encabezado">
+      <p class="volanta">Paquetes</p>
+      <h2>Elegí por dónde <mark>empezar</mark></h2>
+      <p class="bajada">Cada paquete es un punto de partida. Lo ajustamos a tus fechas, a tu familia y a lo que tengas ganas de hacer.</p>
+    </div>
+    <Posters solo={c.paquetes} />
+    <Borde color="frosted" />
+  </section>
+
+  <Consulta t="Sumalo a tu [viaje]" bajada="Contanos cuándo viajás y con quién. Te ayudamos a decidir cuántos días y con qué otros parques combinarlo." elegido={c.nombre} />
+  <script>import '../../scripts/parque.js'</script>
+</Base>

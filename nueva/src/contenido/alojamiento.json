@@ -1,0 +1,49 @@
+{
+  "google": { "titulo": "Hoteles en Disney, Universal y Orlando | En Plan de Viajes", "descripcion": "Dónde alojarse en tu viaje a Orlando: hoteles de Disney, de Universal o fuera de los parques. Te ayudamos a comparar, con asesoramiento gratis." },
+  "volanta": "Alojamiento",
+  "titulo": "Dónde dormís también es parte del [viaje]",
+  "texto": "Dentro de los parques, cerca o en otra ciudad. Te ayudamos a comparar y a elegir el lugar que va con tu viaje.",
+  "boton": "Quiero que me ayuden a elegir",
+  "fotos": [
+    { "foto": "hotel-ursula", "alt": "El hotel Art of Animation, en Disney", "foco": "50% 60%", "sticker": "check-in" },
+    { "foto": "hotel-andy", "alt": "Una habitación con temática de Toy Story", "foco": "50% 40%", "sticker": "check-out" }
+  ],
+  "elegir": {
+    "titulo": "¿Adentro o [afuera] de los parques?",
+    "pregunta": "Te conviene si",
+    "opciones": [
+      { "nombre": "Hoteles de Disney", "si": "Vas sobre todo a los parques de Disney y querés tenerlos cerca", "ancla": "#hoteles-disney" },
+      { "nombre": "Hoteles de Universal", "si": "Universal es el centro del viaje o le vas a dedicar varios días", "ancla": "#hoteles-universal" },
+      { "nombre": "Fuera de los parques", "si": "Buscás más variedad, o vas a alquilar un auto y recorrer la zona", "ancla": "#fuera" },
+      { "nombre": "Combinado", "si": "Hacés los dos y querés repartir las noches", "ancla": "#cotizar" }
+    ]
+  },
+  "disney": {
+    "titulo": "Hoteles de [Disney]",
+    "texto": "Cada uno tiene su propia temática. Hay cuatro tipos, más un camping:",
+    "tipos": [
+      { "nombre": "Económicos", "texto": "Pop Century, Art of Animation y los All-Star", "foto": "hotel-ursula", "foco": "50% 60%", "alt": "El hotel Art of Animation" },
+      { "nombre": "Moderados", "texto": "Caribbean Beach, Coronado Springs y Port Orleans", "foto": "hotel-disney-moderado", "va": "Un hotel moderado", "color": "frosted" },
+      { "nombre": "De lujo", "texto": "Contemporary, Polynesian, Grand Floridian y Animal Kingdom Lodge", "foto": "hotel-disney-lujo", "va": "Un hotel de lujo", "color": "indigo" },
+      { "nombre": "Villas", "texto": "Para familias grandes o estadías largas, como Old Key West y Saratoga Springs", "foto": "hotel-disney-villas", "va": "Las villas", "color": "coral" }
+    ],
+    "tituloBeneficios": "Alojarte ahí te da:",
+    "beneficios": ["Entrada a los parques media hora antes, todos los días.", "Transporte gratis a los parques.", "Más anticipación para reservar restaurantes y pases para esperar menos."]
+  },
+  "universal": {
+    "titulo": "Hoteles de [Universal]",
+    "texto": "Son once, y la diferencia principal está en lo que incluyen:",
+    "si": "Si buscás", "mira": "Mirá",
+    "opciones": [
+      { "si": "Algo simple", "mira": "Surfside, Dockside, Stella Nova y Terra Luna" },
+      { "si": "Un punto medio", "mira": "Cabana Bay, Aventura y Sapphire Falls" },
+      { "si": "Estar pegado a Epic Universe", "mira": "Helios Grand" },
+      { "si": "Hacer menos fila", "mira": "Royal Pacific, Hard Rock y Portofino Bay, que incluyen el pase Express en Universal Studios e Islands of Adventure" }
+    ],
+    "cierre": "Todos te dan entrada anticipada a los parques y transporte gratis."
+  },
+  "fuera": { "titulo": "Fuera de los parques", "texto": "Hay hoteles para todos los gustos en Orlando, Kissimmee y Lake Buena Vista. Vas a depender más del auto o del transporte, y no tenés los beneficios de los hoteles de los parques. Te contamos qué ganás y qué perdés con cada opción." },
+  "otros": { "titulo": "Hoteles en otros destinos", "texto": "También te ayudamos con el hotel en México, Nueva York, Miami, Las Vegas o donde vayas." },
+  "pensar": { "titulo": "Para elegir, [pensá] en esto", "puntos": ["Con quién viajás y cuántos son.", "Cuántos días vas a los parques y a cuáles.", "Si vas a alquilar un auto.", "Si el hotel es para disfrutarlo o solo para dormir."] },
+  "cierre": "Contanos cómo viajás y lo [elegimos] juntos"
+}

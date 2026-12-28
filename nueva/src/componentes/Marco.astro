@@ -1,0 +1,10 @@
+---
+// Foto dentro del mapa (forma="mapa") o en rectángulo (forma="recta"). Si falta el archivo, dice qué va.
+import { foto } from '../lib/sitio.js'
+const { nombre, va, foco, alt, color, forma = 'mapa', clase = '', pronto = false } = Astro.props
+const f = foto(nombre, { va, foco, alt, color })
+---
+<div class:list={[forma === 'mapa' ? 'marco' : 'recta', clase]}>
+  <img src={f.src} alt={f.alt} loading={pronto ? 'eager' : 'lazy'} style={`object-position:${f.foco}`} />
+  {f.falta && <span class="falta">{f.falta}</span>}
+</div>

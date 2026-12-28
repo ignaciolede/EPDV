@@ -1,0 +1,339 @@
+/* Páginas interiores. Mismos recursos del manual que Inicio, con otra composición en cada una */
+.recta { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3 }
+.recta img { width: 100%; height: 100%; object-fit: cover }
+.marco img { object-position: 50% 50% }
+.placa-mapa { clip-path: url(#mapa); aspect-ratio: 666.3 / 748; background: var(--parchment); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; container-type: inline-size }
+.boton.crema-coral { background: var(--parchment); color: var(--coral) }
+.js .placa[data-sticker]:not(.visto) { transform: scale(0) rotate(30deg) }
+
+/* Encabezado con foto entera: mapa como placa y como zócalo (p. 26) */
+.cabeza { display: flex; flex-direction: column; min-height: 100svh; padding-top: var(--alto-barra) }
+.cabeza-foto { position: relative; flex: 1; display: grid; place-items: center; min-height: 300px }
+.cabeza-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.cabeza-zocalo { position: relative; background: var(--parchment); padding: 6px 0 34px }
+.cabeza-zocalo > .borde { bottom: calc(100% - 1px) }
+.cabeza-zocalo .ancho { display: grid; gap: 18px }
+.cabeza-zocalo p:not(.volanta) { font-size: clamp(17px, 1.5vw, 21px); text-wrap: pretty; max-width: 34em }
+.cabeza-placa { position: relative; width: min(84vw, 47svh, 560px); margin: 18px 0 clamp(40px, 7vw, 100px) }
+.cabeza-placa .placa-mapa { color: var(--indigo) }
+.cabeza-placa h1 { font-size: 19cqi; line-height: .92; color: var(--blue) }
+.cabeza-placa .volanta { font-size: max(12px, 3.6cqi); margin-bottom: 4cqi }
+.cabeza-placa mark { font-size: 1.5em; line-height: .86 }
+.c-1 { width: 30%; right: -9%; bottom: 13% }
+.c-2 { width: 38%; left: -9%; bottom: 6% }
+.con-zocalo { min-height: auto; background: var(--parchment); padding-bottom: clamp(50px, 8vw, 120px) }
+.con-zocalo .cabeza-foto { flex: none; height: min(52svh, 130vw) }
+.con-zocalo h1 { font-size: clamp(62px, 18vw, 150px); color: var(--blue) }
+.v-1 { width: clamp(130px, 17vw, 260px); right: 4vw; bottom: calc(100% + 6px) }
+
+/* Universal: los parques */
+.parques { padding: 50px 0 clamp(100px, 14vw, 210px) }
+.parques h2, .parques h3 { color: var(--blue) }
+.parques-lista { display: grid; gap: 44px; margin-top: 54px }
+.parques-lista a { display: grid; gap: 18px; text-decoration: none }
+.parque-foto { position: relative; width: 82%; transition: transform .5s var(--pega) }
+.parques-lista li:nth-child(even) .parque-foto { margin-left: auto }
+.parque-foto .placa { position: absolute; right: -14%; bottom: 7%; padding: 12px; border-radius: 14px; background: var(--parchment) }
+.parques-lista li:nth-child(even) .placa { right: auto; left: -14% }
+.parque-foto .placa img { height: clamp(88px, 9vw, 130px) }
+.parque-texto h3 { font-size: clamp(44px, 12.6vw, 68px) }
+.parque-texto p { margin-top: 8px; max-width: 24em }
+.parques-lista li:nth-child(even) .parque-texto { text-align: right; justify-self: end }
+@media (hover: hover) { .parques-lista a:hover .parque-foto { transform: rotate(-2deg) scale(1.02) } .parques-lista li:nth-child(even) a:hover .parque-foto { transform: rotate(2deg) scale(1.02) } }
+
+.potter { background: var(--indigo); color: var(--parchment); padding: 60px 0 clamp(100px, 14vw, 210px) }
+.potter-paradas { display: grid; gap: 40px; margin-top: 44px }
+.potter-paradas li { position: relative; display: grid; grid-template-columns: 46% 1fr; gap: 22px; align-items: center }
+.potter-paradas li:nth-child(even) { grid-template-columns: 1fr 46% }
+.potter-paradas li:nth-child(even) .marco { order: 2 }
+.potter-paradas .placa { position: absolute; left: -10px; bottom: -14px; padding: 8px; z-index: 2 }
+.potter-paradas li:nth-child(even) .placa { left: auto; right: -10px }
+.potter-paradas .placa img { height: 62px }
+.potter-paradas p { font-size: clamp(18px, 1.7vw, 23px); font-weight: 700; line-height: 1.35; text-wrap: balance }
+.potter-cierre { margin-top: 44px; font-size: clamp(18px, 1.7vw, 23px) }
+
+/* Dos temas lado a lado */
+.dupla { padding: 60px 0 clamp(100px, 14vw, 200px) }
+.dupla-caja { display: grid; gap: 60px }
+.dupla article { position: relative }
+.dupla h2 { font-size: clamp(44px, 12vw, 76px); color: var(--blue); margin-top: 22px }
+.dupla p { margin-top: 12px; max-width: 34em }
+.dupla-enlaces { display: flex; flex-wrap: wrap; gap: 0 26px }
+.d-1 { width: 42%; right: -8px; top: 5% }
+.d-2 { width: 46%; left: -8px; top: 26% }
+
+.mundos { background: var(--coral); color: var(--parchment); padding: 60px 0 clamp(100px, 14vw, 200px) }
+.mundos mark { color: var(--coral) }
+.mundos mark::before { background: var(--parchment) }
+.mundos-caja { display: grid; gap: 40px; align-items: center }
+.mezcla { width: min(86%, 520px); margin-inline: auto }
+.mezcla .pliegue { transition-delay: 0s }
+.mundos .boton { margin-top: 26px }
+
+/* Parque: el nombre cruza el mapa */
+.parque-cabeza { background: var(--blue); color: var(--parchment); padding: calc(var(--alto-barra) + 20px) 0 clamp(70px, 10vw, 150px) }
+.parque-escena { position: relative; display: grid; justify-items: center }
+.parque-escena .marco { width: min(76vw, 50svh, 640px) }
+.parque-escena h1 { text-align: center; margin-top: -31vw; font-size: clamp(80px, 26.5vw, 300px); line-height: .84; z-index: 2 }
+.parque-escena mark { color: var(--blue) }
+.parque-escena mark::before { background: var(--parchment) }
+.parque-escena h1 span:nth-child(1) { rotate: -3deg; translate: -9vw 0 }
+.parque-escena h1 span:nth-child(2) { rotate: 1.5deg }
+.parque-escena > .placa { position: absolute; right: 5vw; top: 34px; padding: 12px; border-radius: 14px; z-index: 3 }
+.parque-escena > .placa img { height: clamp(86px, 15svh, 150px) }
+.e-1 { width: clamp(96px, 13vw, 200px); left: 5vw; top: 24% }
+.parque-pie { margin-top: 26px; display: grid; gap: 20px; justify-items: start }
+.parque-pie p { font-size: clamp(17px, 1.6vw, 22px); max-width: 32em; text-wrap: pretty }
+
+.quien { padding: 56px 0 70px }
+.quien-texto { font-size: clamp(27px, 7.4vw, 60px); line-height: 1.16; font-weight: 700; letter-spacing: -.02em; text-wrap: pretty; color: var(--blue) }
+.js [data-lee] span { color: var(--coral); transition: color .3s }
+.js .quien-texto .leida { color: var(--blue) }
+.quien h2 { color: var(--blue); margin-top: clamp(90px, 13vw, 190px) }
+
+/* Portales */
+.mundo { position: relative; min-height: 78svh; display: flex; align-items: flex-end; background: var(--frosted) }
+.mundo-foto { position: absolute; inset: 0 }
+.mundo-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.mundo-foto > .falta { top: 7% }
+.mundo-zocalo { position: relative; width: 100%; background: var(--parchment); padding: 4px 0 30px }
+.mundo-zocalo > .borde { bottom: calc(100% - 1px) }
+.mundo h3 { font-size: clamp(50px, 14.5vw, 128px); color: var(--blue); line-height: .9 }
+.mundo p { margin-top: 10px; max-width: 32em; font-size: clamp(17px, 1.5vw, 21px); min-height: 3em }
+.portales { background: var(--parchment); padding-bottom: clamp(36px, 7vw, 110px) }
+.portales.viva { height: calc(var(--n) * 105svh) }
+.viva .portales-fijo { position: sticky; top: var(--alto-barra); height: calc(100svh - var(--alto-barra)); overflow: hidden }
+.viva .mundo { position: static; display: block }
+.viva .mundo-foto { z-index: var(--i); will-change: clip-path }
+.viva .mundo-zocalo { position: absolute; left: 0; bottom: 0; z-index: 20; min-height: var(--zocalo, 0); visibility: hidden }
+.viva .mundo-zocalo.activo { visibility: visible }
+.viva .mundo-zocalo.activo .ancho { animation: sube .45s var(--sale) }
+
+.tips { background: var(--indigo); color: var(--parchment); padding: 60px 0 clamp(100px, 14vw, 200px) }
+.tips-caja { display: grid; gap: 40px }
+.tips ol { display: grid; gap: 34px }
+.tips li { display: flex; gap: 20px; align-items: center }
+.tips li:nth-child(even) .numero { rotate: 9deg }
+.tips li p { font-size: clamp(20px, 2.1vw, 29px); font-weight: 700; line-height: 1.3; text-wrap: pretty }
+.posters.son-2 .poster-mas > div { max-width: 34vw }
+
+/* Alojamiento */
+.hotel-cabeza { background: var(--frosted); color: var(--indigo); padding: calc(var(--alto-barra) + 24px) 0 clamp(80px, 11vw, 170px) }
+.hotel-cabeza h1 { color: var(--blue); font-size: clamp(54px, 15.6vw, 128px); line-height: .9 }
+.hotel-caja { display: grid; gap: 26px }
+.hotel-mapa { position: relative; width: min(74vw, 420px); margin-inline: auto; cursor: pointer }
+.hotel-mapa .portada-stickers { left: -14%; bottom: 10%; width: 60%; max-width: 300px }
+.hotel-texto { display: grid; gap: 20px; justify-items: start }
+.hotel-texto p { font-size: clamp(17px, 1.6vw, 21px); max-width: 30em }
+
+.elegir { background: var(--blue); color: var(--parchment); padding: 60px 0 clamp(90px, 13vw, 190px) }
+.elegir mark { color: var(--blue) }
+.elegir mark::before { background: var(--parchment) }
+.elegir h2 { font-size: clamp(44px, 12.4vw, 88px) }
+.elegir-caja { display: grid; gap: 30px }
+.elegir-lista { display: grid; gap: 10px; align-content: start }
+.elegir-lista button { background: none; color: var(--parchment); border: 2px solid var(--parchment); border-radius: 14px; padding: 13px 16px; text-align: left; font-weight: 700; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.3; cursor: pointer; transition: transform .4s var(--pega) }
+.elegir-lista button[aria-pressed=true] { background: var(--parchment); color: var(--blue); transform: rotate(-1.5deg) scale(1.02) }
+.elegir-mapa { display: grid; width: min(80vw, 380px); margin-inline: auto; perspective: 1200px }
+.elegir-mapa .placa-mapa { grid-area: 1 / 1; padding: 0 12%; color: var(--indigo); transition: transform .5s var(--sale), visibility 0s .25s; transform: rotateY(90deg); visibility: hidden }
+.elegir-mapa .activo { transform: none; visibility: visible; transition: transform .6s var(--pega) .25s, visibility 0s .25s }
+.elegir-mapa h3 { font-size: 20cqi; line-height: .9; color: var(--blue) }
+.elegir-mapa .elegir-si { margin-top: 14px; font-size: 15px; line-height: 1.4 }
+.js .elegir-si { display: none }
+
+.tipos { padding: 60px 0 clamp(90px, 13vw, 190px) }
+.tipos h2, .buscas h2 { color: var(--blue) }
+.tipos-tira { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 34px 20px 24px; scrollbar-width: none }
+.tipos-tira::-webkit-scrollbar { display: none }
+.tipos-tira li { flex: 0 0 min(76vw, 330px); scroll-snap-align: start; background: var(--blue); color: var(--parchment); border-radius: 24px; padding: 14px 14px 26px }
+.tipos-tira .recta { aspect-ratio: 1 }
+.tipos-tira h3 { font-size: clamp(44px, 4.2vw, 58px); margin: 18px 6px 0 }
+.tipos-tira p { margin: 8px 6px 0 }
+.beneficios { position: relative; margin-top: 40px }
+.beneficios h3 { font-size: clamp(38px, 10vw, 58px); color: var(--coral) }
+.beneficios ul { display: grid; gap: 18px; margin-top: 20px }
+.beneficios li { padding-left: 42px; position: relative; font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.4 }
+.beneficios li::before { content: ''; position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--coral); mask: url('../recursos/estrella.svg') center / contain no-repeat; -webkit-mask: url('../recursos/estrella.svg') center / contain no-repeat }
+.h-1 { width: 118px; right: 0; top: -58px }
+
+.buscas { background: var(--indigo); color: var(--parchment); padding: 60px 0 clamp(100px, 14vw, 200px) }
+.buscas h2 { color: var(--parchment) }
+.buscas dl { margin-top: 40px }
+.buscas dl > div { border-top: 3px solid var(--blue); padding: 24px 0; display: grid; gap: 12px }
+.buscas dl > div:last-child { border-bottom: 3px solid var(--blue) }
+.buscas small { display: block; font: 700 13px/1.3 Roc, Arial, sans-serif; text-transform: uppercase; margin-bottom: 6px; color: var(--parchment); letter-spacing: 0 }
+.buscas dt { font-size: clamp(42px, 11.5vw, 72px); color: var(--coral) }
+.buscas dd { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.4; font-weight: 700; color: var(--frosted) }
+.buscas-cierre { margin-top: 30px; font-size: clamp(18px, 1.7vw, 23px) }
+
+.pensar { background: var(--coral); color: var(--parchment); padding: 60px 0 clamp(90px, 13vw, 190px) }
+.pensar mark { color: var(--coral) }
+.pensar mark::before { background: var(--parchment) }
+.pensar-tira { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 20px 24px; scrollbar-width: none }
+.pensar-tira::-webkit-scrollbar { display: none }
+.pensar-tira li { flex: 0 0 min(66vw, 320px); container-type: normal; scroll-snap-align: center; padding: 0 34px; color: var(--coral); font: 700 clamp(32px, 9vw, 44px)/.98 'Roc Condensed', Impact, sans-serif; text-transform: uppercase; text-wrap: balance; rotate: calc((var(--i) - 1.5) * 1.6deg); transition: transform .45s var(--pega) }
+
+/* Nosotros */
+.historia { background: var(--blue); color: var(--parchment) }
+.historia mark { color: var(--blue) }
+.historia mark::before { background: var(--parchment) }
+.historia-fija { padding: 40px 0 110px }
+.historia h2 { font-size: clamp(40px, 11vw, 84px) }
+.historia .anio { display: none }
+.historia .mapa { height: 34svh; margin: 24px auto }
+.historia li + li { margin-top: 30px }
+.historia h3 { font-size: clamp(34px, 9.6vw, 58px) }
+.historia li p { margin-top: 8px; max-width: 32em; font-size: clamp(16px, 1.5vw, 20px) }
+.historia:not(.viva) .solo-lector { position: static; clip-path: none }
+.historia.viva { height: calc(100svh + var(--n) * 70svh) }
+.viva .historia-fija { position: sticky; top: var(--alto-barra); height: calc(100svh - var(--alto-barra)); padding: 18px 0 clamp(40px, 7vw, 100px); display: flex }
+.viva .historia-caja { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px 0 }
+.viva .anio { display: flex; justify-content: center; font-size: min(45vw, 24svh); line-height: .84; height: .86em; overflow: hidden; margin-top: 6px }
+.rueda { width: .47em; overflow: hidden; text-align: center; transition: width .7s var(--sale) }
+.rueda i { display: block; font-style: normal; transform: translateY(calc(var(--d, 0) * -1em)); transition: transform .9s cubic-bezier(.5, 0, .15, 1) }
+.rueda:nth-child(2) i { transition-delay: .05s }
+.rueda:nth-child(3) i { transition-delay: .1s }
+.rueda:nth-child(4) i { transition-delay: .15s }
+.rueda b { display: block; height: 1em; line-height: .9; font-weight: 700 }
+.es-hoy .rueda { width: .53em }
+.es-hoy .rueda:last-child { width: 0 }
+.viva .historia-caja .mapa { height: 100%; min-height: 0; max-height: 44svh; margin: -26px auto 0; z-index: 2 }
+.viva ol { display: grid }
+.viva li { grid-area: 1 / 1; margin: 0 !important; min-height: 10.6em; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .2s, transform .2s, visibility .2s }
+.viva li.activo { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .2s, transform .5s var(--sale) .2s, visibility 0s .2s }
+
+.valores { padding: 60px 0 clamp(100px, 14vw, 200px) }
+.valores h2 { color: var(--blue) }
+.valores dl { margin-top: 30px }
+.valores dl > div { position: relative; padding: 26px 0; border-top: 3px solid var(--coral) }
+.valores dt { font-size: clamp(56px, 16.5vw, 150px); color: var(--coral); line-height: .88 }
+.valores dd { margin-top: 10px; max-width: 24em; padding-right: 20px }
+.valores .sticker { width: clamp(104px, 15vw, 220px); right: 0; bottom: 18px }
+.valores dl > div:has(.sticker) dd { max-width: min(24em, 100% - 108px); padding-right: 0 }
+
+.respaldan { background: var(--coral); color: var(--parchment); padding: 60px 0 clamp(100px, 14vw, 200px) }
+.respaldan mark { color: var(--coral) }
+.respaldan mark::before { background: var(--parchment) }
+.respaldan-caja { display: grid; gap: 26px }
+.respaldan p { font-size: clamp(20px, 2vw, 27px); line-height: 1.45; text-wrap: pretty }
+.respaldan .iata { justify-self: start; background: var(--parchment); color: var(--coral); font: 700 clamp(38px, 10.5vw, 74px)/1 'Roc Condensed', Impact, sans-serif; padding: .22em .4em .12em; border-radius: 16px; rotate: -3deg; transition: transform .5s var(--pega) }
+.js .iata:not(.visto) { transform: scale(0) }
+
+.manifiesto { background: var(--indigo); color: var(--parchment); padding: 70px 0 clamp(110px, 15vw, 220px) }
+.manifiesto p { font-size: clamp(23px, 6.2vw, 42px); line-height: 1.32; letter-spacing: -.01em; text-wrap: pretty; margin-bottom: 1.1em }
+.js .manifiesto [data-lee] span { color: var(--blue) }
+.js .manifiesto [data-lee] .leida { color: var(--parchment) }
+.manifiesto .remate { font-size: clamp(46px, 13vw, 116px); line-height: .94; margin-bottom: .5em; text-wrap: balance }
+.firma { width: min(56vw, 330px); color: var(--parchment) }
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .parque-foto { width: 56% }
+  .cabeza-zocalo .boton { justify-self: start }
+}
+@media (min-width: 900px) {
+  .cabeza-zocalo { padding-bottom: 30px }
+  .cabeza-zocalo .ancho { grid-template-columns: 1fr auto; align-items: center; gap: 40px }
+  .cabeza-placa { width: min(44vw, 58svh, 620px); margin: 20px 0 clamp(50px, 6vw, 90px) }
+  .con-placa .cabeza-foto { justify-items: start; padding-left: 9vw }
+  .con-zocalo .cabeza-foto { height: 50svh }
+  .con-zocalo .cabeza-zocalo .ancho { grid-template-columns: 1.9fr 1fr; align-items: end; gap: 50px }
+  .con-zocalo h1 { font-size: clamp(80px, 8.8vw, 130px) }
+
+  .parques { padding-top: 80px }
+  .parques-dias { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: end }
+  .parques-lista { grid-template-columns: 1fr 1fr; gap: 80px 90px; margin-top: 90px }
+  .parques-lista li:nth-child(even) { margin-top: 150px }
+  .parques-lista li:nth-child(odd):not(:first-child) { margin-top: -150px }
+  .parque-foto { width: 88% }
+  .parque-foto .placa, .parques-lista li:nth-child(even) .placa { right: -5%; left: auto }
+  .parques-lista li:nth-child(even) .parque-foto { margin-left: 0 }
+  .parques-lista li:nth-child(even) .parque-texto { text-align: left; justify-self: start }
+
+  .potter { padding-top: 100px }
+  .potter h2 { max-width: 9em }
+  .potter-paradas { grid-template-columns: repeat(3, 1fr); gap: 50px; margin-top: 70px }
+  .potter-paradas li, .potter-paradas li:nth-child(even) { display: block }
+  .potter-paradas li:nth-child(2) { translate: 0 60px }
+  .potter-paradas .placa, .potter-paradas li:nth-child(even) .placa { position: absolute; left: auto; right: -14px; top: 6%; bottom: auto; padding: 12px; border-radius: 14px }
+  .potter-paradas .placa img { height: 104px }
+  .potter-paradas p { margin-top: 22px; max-width: 15em }
+  .potter-cierre { margin-top: 90px }
+
+  .dupla { padding-top: 100px }
+  .dupla-caja { grid-template-columns: 1fr 1fr; gap: 70px }
+  .dupla article:nth-child(2) { margin-top: 90px }
+  .d-1 { width: 34%; right: -26px }
+  .d-2 { width: 38%; left: -26px }
+
+  .mundos { padding-top: 100px }
+  .mundos-caja { grid-template-columns: 1fr 1.15fr; gap: 80px }
+  .mezcla { width: 100% }
+
+  .parque-cabeza { min-height: 100svh; display: flex; flex-direction: column; padding-bottom: clamp(90px, 8vw, 130px) }
+  .parque-escena { flex: 1; align-items: center }
+  .parque-escena .volanta { position: absolute; left: 40px; top: 10px }
+  .parque-escena .marco { width: auto; height: min(68svh, 720px) }
+  .parque-escena h1 { position: absolute; margin: 0; top: 50%; left: 0; right: 0; translate: 0 -50%; font-size: min(13.6vw, 27svh); line-height: .86; pointer-events: none }
+  .parque-escena h1 span:nth-child(1) { translate: -20vw -3svh }
+  .parque-escena h1 span:nth-child(2) { translate: 14vw 7svh }
+  .parque-escena > .placa { right: 9vw; top: 4% }
+  .e-1 { left: 9vw; top: auto; bottom: 6% }
+  .parque-pie { grid-template-columns: 1fr auto; align-items: center; margin-top: 22px }
+
+  .quien { padding: 100px 0 80px }
+  .mundo-zocalo { padding-bottom: 34px }
+  .mundo-zocalo .ancho { display: grid; grid-template-columns: auto 1fr; gap: 50px; align-items: end }
+  .mundo h3 { font-size: clamp(56px, 6.6vw, 116px); white-space: nowrap }
+  .mundo p { margin: 0 0 8px; min-height: 0 }
+
+  .tips { padding-top: 100px }
+  .tips-caja { grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center }
+
+  .hotel-caja { grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr auto; column-gap: 70px; min-height: calc(100svh - var(--alto-barra) - 150px) }
+  .hotel-titulo { align-self: end }
+  .hotel-cabeza h1 { font-size: min(8.6vw, 15.5svh, 140px) }
+  .hotel-mapa { grid-area: 1 / 2 / 3 / 3; width: min(100%, 62svh); align-self: center }
+
+  .elegir { padding-top: 90px }
+  .elegir-caja { grid-template-columns: 1.15fr 1fr; gap: 40px 80px }
+  .elegir h2 { align-self: end }
+  .elegir-mapa { grid-area: 1 / 2 / 3 / 3; width: min(100%, 500px); align-self: center }
+
+  .tipos { padding-top: 100px }
+  .tipos-tira { display: grid; grid-template-columns: repeat(4, 1fr); width: min(1240px, 100% - 80px); margin: 30px auto 0; padding: 24px 0; gap: 18px; overflow: visible }
+  .tipos-tira li { transition: transform .45s var(--pega) }
+  .tipos-tira li:nth-child(even) { translate: 0 36px }
+  .tipos-tira li:hover { transform: rotate(-2deg) scale(1.03) }
+  .beneficios { margin-top: 100px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px }
+  .beneficios ul { margin: 0 }
+  .h-1 { width: 190px; left: 0; right: auto; top: auto; bottom: 0 }
+
+  .buscas { padding-top: 100px }
+  .buscas dl > div { grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; padding: 28px 0 }
+
+  .pensar { padding-top: 100px }
+  .pensar h2 { max-width: 10em }
+  .pensar-tira { width: min(1400px, 100%); margin-inline: auto; justify-content: center; overflow: visible; gap: 10px; padding: 60px 30px 30px }
+  .pensar-tira li { flex: 0 1 340px; font-size: clamp(28px, 2.9vw, 42px) }
+  .pensar-tira li:hover { transform: translateY(-14px) rotate(3deg) }
+
+  .viva .historia-caja { grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; column-gap: 80px; align-content: center }
+  .viva .anio { justify-content: flex-start; font-size: min(25vw, 45svh); align-self: end; margin: 0 }
+  .viva .historia-caja .mapa { grid-area: 1 / 2 / 4 / 3; height: min(70svh, 40vw); max-height: none; margin: 0; align-self: center }
+  .viva li { min-height: 0 }
+
+  .valores { padding-top: 100px }
+  .valores dl { margin-top: 50px }
+  .valores dl > div { display: grid; grid-template-columns: 2.1fr 1fr 200px; gap: 40px; align-items: center; padding: 22px 0 }
+  .valores dt { font-size: clamp(60px, 7.4vw, 110px) }
+  .valores .sticker { bottom: auto; right: 0; top: 50%; translate: var(--x, 0) calc(-50% + var(--y, 0px)); max-height: 80% }
+  .valores div:nth-child(3) .sticker { width: 128px; right: 36px }
+  .valores dl > div:has(.sticker) dd { max-width: 24em; font-size: 20px }
+
+  .respaldan { padding-top: 100px }
+  .respaldan-caja { grid-template-columns: 1fr 1.1fr; gap: 30px 80px; align-items: center }
+  .respaldan h2 { grid-row: 1 / 3 }
+
+  .manifiesto { padding-top: 120px }
+  .manifiesto .ancho { width: min(1060px, 100% - 80px) }
+}

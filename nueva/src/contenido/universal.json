@@ -1,0 +1,28 @@
+{
+  "google": { "titulo": "Viajes a Universal Orlando | En Plan de Viajes", "descripcion": "Epic Universe, Islands of Adventure, Universal Studios y Volcano Bay: qué hay en cada parque y cuántos días ir. Asesoramiento gratis." },
+  "volanta": "Universal Orlando Resort",
+  "titulo": ["Para los que", "viajan como", "[fans]"],
+  "texto": "Harry Potter, Jurassic World, Mario y las montañas rusas más intensas. Te ayudamos a elegir qué parques hacer y en cuántos días.",
+  "boton": "Quiero ir a Universal",
+  "foto": { "foto": "hogwarts", "alt": "El cartel del Hogwarts Express", "foco": "50% 40%" },
+  "dias": { "titulo": "¿Cuántos días [conviene] ir?", "texto": "Te recomendamos por lo menos un día para cada parque que quieras conocer. Si sos fan de Harry Potter, sumá tiempo." },
+  "parques": [
+    { "nombre": "Epic Universe", "texto": "El más nuevo. Cinco mundos, con Mario, monstruos y dragones.", "tag": "epic-universe", "foto": "nintendo", "foco": "50% 60%" },
+    { "nombre": "Islands of Adventure", "texto": "El de las grandes montañas rusas, Hulk y Hogsmeade.", "tag": "islands-of-adventure", "foto": "islands-of-adventure", "va": "Islands of Adventure", "color": "indigo" },
+    { "nombre": "Universal Studios Florida", "texto": "El del cine, los Minions y el Callejón Diagon.", "tag": "universal-studios", "foto": "callejon-diagon", "foco": "50% 70%" },
+    { "nombre": "Volcano Bay", "texto": "El parque de agua, al pie de un volcán.", "tag": "volcano-bay", "foto": "volcano-bay", "va": "Volcano Bay", "color": "frosted" }
+  ],
+  "potter": {
+    "titulo": "Harry Potter, en tres [parques]",
+    "paradas": [
+      { "texto": "Hogsmeade y el castillo están en Islands of Adventure.", "tag": "islands-of-adventure", "foto": "hogsmeade", "va": "Hogsmeade y el castillo", "color": "blue" },
+      { "texto": "El Callejón Diagon, en Universal Studios.", "tag": "universal-studios", "foto": "callejon-diagon", "foco": "50% 20%" },
+      { "texto": "El Ministerio de Magia, en Epic Universe.", "tag": "epic-universe", "foto": "ministerio-de-magia", "va": "El Ministerio de Magia", "color": "coral" }
+    ],
+    "cierre": "Si venís por él, te ayudamos a que no te falte ninguno."
+  },
+  "citywalk": { "titulo": "Citywalk", "texto": "Restaurantes, negocios y salidas, a pasos de Islands of Adventure y Universal Studios. No necesitás entrada." },
+  "alojarse": { "titulo": "¿Dónde alojarse?", "texto": "Universal tiene once hoteles, desde opciones simples hasta los más completos. Alojarte ahí te da entrada anticipada a los parques y transporte." },
+  "combinalo": { "volanta": "Combinalo con Disney", "titulo": "Dos mundos, un solo [viaje]", "texto": "Los dos están en la zona de Orlando. Repartimos los días para que disfrutes de cada uno sin correr." },
+  "cierre": "¿Armamos tu viaje a [Universal]?"
+}
