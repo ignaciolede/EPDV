@@ -1,8 +1,8 @@
-import { $, quieto, escena } from './util.js'
+import { $, quieto, compu, escena } from './util.js'
 
-/* La tira corre de costado mientras se baja */
+/* En compu la tira corre de costado mientras se baja; en el celu se pasa con el dedo */
 const sec = $('[data-tira]')
-if (sec && !quieto) {
+if (sec && !quieto && compu.matches) {
   sec.classList.add('viva')
   const pista = $('.tira-pista', sec)
   const pide = escena(sec, (p) => { pista.style.transform = `translateX(${-p * (pista.scrollWidth - pista.clientWidth)}px)` })

@@ -49,9 +49,28 @@ $$('[data-poster]').forEach((p, _, todos) => {
   f.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); pinta() })
   $$('[data-suma]', f).forEach((b) => b.addEventListener('click', () => { ad.value = Math.max(1, Math.min(20, +ad.value + +b.dataset.suma)); pinta() }))
   $$('[data-destino]').forEach((a) => a.addEventListener('click', () => { const r = $(`[name=destino][value="${a.dataset.destino}"]`, f); if (r) { r.checked = true; pinta() } }))
+
+  // En el celu se contesta de a poco: destino, viaje y datos
+  let paso = 1
+  const muestra = (n) => { paso = n; f.dataset.va = n; $('.paso-guia b', f).textContent = n; $$('[data-paso]', f).forEach((c) => c.classList.toggle('ahora', +c.dataset.paso === n)); error.hidden = true }
+  const cambia = (n) => { muestra(n); f.scrollIntoView({ block: 'start' }) }
+  const sigue = () => {
+    const falta = $$(`[data-paso="${paso}"] input`, f).find((i) => !i.checkValidity())
+    if (!falta) return cambia(paso + 1)
+    falta.setAttribute('aria-invalid', 'true'); error.hidden = false
+    error.textContent = paso === 1 ? 'Elegí un destino para seguir.' : 'Contanos una fecha aproximada para seguir.'
+    if (paso > 1) falta.focus()
+  }
+  muestra(1)
+  $('.paso-sigue', f).addEventListener('click', sigue)
+  $('.paso-vuelve', f).addEventListener('click', () => cambia(paso - 1))
+  $$('[data-destino]').forEach((a) => a.addEventListener('click', () => muestra(2)))
+
   f.addEventListener('submit', (e) => {
     e.preventDefault()
+    if (!compu.matches && paso < 3) return sigue()
     const falta = $$('input', f).filter((i) => !i.checkValidity())
+    if (falta.length && !compu.matches) muestra(+falta[0].closest('[data-paso]').dataset.paso)
     falta.forEach((i) => i.setAttribute('aria-invalid', 'true'))
     error.hidden = !falta.length
     if (falta.length) { error.textContent = falta[0].validity.typeMismatch ? 'Revisá el mail: parece incompleto.' : 'Nos falta algún dato para poder responderte.'; falta[0].focus(); return }
@@ -60,6 +79,12 @@ $$('[data-poster]').forEach((p, _, todos) => {
     error.hidden = false; error.textContent = '¡Listo! Seguimos por WhatsApp.'
   })
   pinta()
+}
+
+/* En el celu, el botón de la barra aparece recién cuando el de la portada ya no se ve */
+{
+  const b = $('main > section .boton[href="#cotizar"]'), primera = $('main > section')
+  if (b && primera.contains(b)) new IntersectionObserver(([e]) => $('.barra').classList.toggle('sin-boton', e.isIntersecting || e.boundingClientRect.top > 0)).observe(b)
 }
 
 /* Menú de compu: "Qué ofrecemos" se despliega */

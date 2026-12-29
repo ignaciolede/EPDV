@@ -64,6 +64,7 @@ const fotosOferta = oferta.map((o) => o.foto ? { foto: o.foto, foco: o.foco } : 
         <ul class="oferta-lista">
           {oferta.map((o, i) => (
             <li class:list={[{ activo: i === 0 }]} data-oferta={i}>
+              <a class="oferta-ir" {...enlace(o.nombre)}><span>{o.nombre}</span></a>
               <button type="button" aria-expanded={i === 0 ? 'true' : 'false'}><span>{o.nombre}</span></button>
               <div class="oferta-detalle"><div><p>{o.texto}</p><a class="enlace" {...enlace(o.nombre)}>{o.enlace}</a></div></div>
             </li>

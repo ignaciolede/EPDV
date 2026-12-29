@@ -23,19 +23,22 @@ const destinos = !elegido || lista.includes(elegido) ? lista : [elegido, ...list
       <p class="globo" aria-live="off"></p>
     </div>
     <form id="consulta" data-wa={wa} novalidate>
-      <fieldset>
+      <p class="paso-guia" aria-live="polite">Paso <b>1</b> de 3</p>
+      <fieldset data-paso="1">
         <legend>¿A dónde querés viajar?</legend>
         <div class="opciones">{destinos.map((d) => <label><input type="radio" name="destino" value={d} checked={d === elegido} required /><span>{d}</span></label>)}</div>
       </fieldset>
-      <label class="campo"><span>¿Cuándo, más o menos?</span><input id="cuando" name="cuando" required /></label>
-      <div class="campo contador"><span id="l-adultos">¿Cuántos adultos?</span><div role="group" aria-labelledby="l-adultos"><button type="button" data-suma="-1" aria-label="Un adulto menos">−</button><output id="adultos">2</output><button type="button" data-suma="1" aria-label="Un adulto más">+</button></div></div>
-      <label class="campo todo"><span>¿Viajan chicos? ¿Qué edades tienen?</span><input id="chicos" name="chicos" /></label>
-      <label class="campo"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="name" required /></label>
-      <label class="campo"><span>País</span><input id="pais" name="pais" autocomplete="country-name" required /></label>
-      <label class="campo"><span>Mail</span><input id="mail" name="mail" type="email" autocomplete="email" required /></label>
-      <label class="campo"><span>WhatsApp</span><input id="tel" name="tel" type="tel" autocomplete="tel" required /></label>
+      <label data-paso="2" class="campo"><span>¿Cuándo, más o menos?</span><input id="cuando" name="cuando" required /></label>
+      <div data-paso="2" class="campo contador"><span id="l-adultos">¿Cuántos adultos?</span><div role="group" aria-labelledby="l-adultos"><button type="button" data-suma="-1" aria-label="Un adulto menos">−</button><output id="adultos">2</output><button type="button" data-suma="1" aria-label="Un adulto más">+</button></div></div>
+      <label data-paso="2" class="campo todo"><span>¿Viajan chicos? ¿Qué edades tienen?</span><input id="chicos" name="chicos" /></label>
+      <label data-paso="3" class="campo"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="name" required /></label>
+      <label data-paso="3" class="campo"><span>País</span><input id="pais" name="pais" autocomplete="country-name" required /></label>
+      <label data-paso="3" class="campo"><span>Mail</span><input id="mail" name="mail" type="email" autocomplete="email" required /></label>
+      <label data-paso="3" class="campo"><span>WhatsApp</span><input id="tel" name="tel" type="tel" autocomplete="tel" required /></label>
       <p class="error" role="alert" hidden></p>
+      <button class="boton azul grande paso-sigue" type="button">Siguiente</button>
       <button class="boton azul grande" type="submit">{boton}</button>
+      <button class="enlace paso-vuelve" type="button">Volver</button>
       <a class="enlace" href={wa}>{directo}</a>
     </form>
   </div>

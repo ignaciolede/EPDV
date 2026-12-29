@@ -1,0 +1,139 @@
+/* Celu: una idea por pantalla. Se guarda lo secundario (que está en su propia página) y queda un solo gesto fuerte por sección */
+.oferta-ir, .paso-guia, .paso-sigue, .paso-vuelve { display: none }
+
+@media (max-width: 899px) {
+  /* Menos etiquetas, stickers y placas a la vez */
+  :is(.paquetes:not(.pagina-paquetes), .nosotros, .pasos, .fans, .preguntas, .novedades:not(.pagina-novedades), .cotizar, .mundos) .volanta { display: none }
+  .p-fan, .n-1, .c-2, .e-1, .d-1, .d-2, .f-1, .h-1, .o-2, .o-3, .t-1, .poster .placas, .parque-foto .placa, .potter-paradas .placa, .valores div:nth-child(even) > .sticker { display: none !important }
+  .barra > .boton { transition: opacity .25s, visibility .25s }
+  .barra.sin-boton > .boton { opacity: 0; visibility: hidden }
+
+  /* Marcos que esperan foto: un color pleno */
+  :is(.marco, .recta):has(.falta) { background: var(--frosted) }
+  :is(.marco, .recta):has(.falta) img { opacity: 0 }
+  :is(.marco, .recta) .falta { background: none; font-weight: 400 }
+
+  /* Portada */
+  .portada-mapa { max-height: 56svh; margin: -30px 0 20px; justify-content: center }
+  .portada-mapa .mapa { margin: 0 }
+  .portada-stickers { left: -2%; bottom: 0; width: 42% }
+  .portada .acciones .enlace, .portada .respaldo li:not(:first-child) { display: none }
+  .portada .boton { width: 100%; min-height: 60px }
+  .portada .respaldo { text-align: center }
+  .respaldo li:first-child { font-weight: 400 }
+
+  /* Fichas: se pasan con el dedo */
+  .paquetes { padding: 72px 0 clamp(90px, 15vw, 140px) }
+  .paquetes:not(.pagina-paquetes) .bajada, .poster-mas p { display: none }
+  .posters { display: flex; gap: 12px; width: 100%; margin-top: 30px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none }
+  .posters::-webkit-scrollbar { display: none }
+  .poster { position: relative; top: auto; flex: 0 0 min(78vw, 400px); height: min(500px, 66svh); scroll-snap-align: start }
+  .poster-foto { bottom: 110px }
+  .zocalo { padding: 0 4px 4px }
+  .poster-mas .boton { margin-top: 12px; min-height: 48px }
+  .sin-aire .poster-mas p { display: block; margin: 6px 0 0; font-size: 15px; line-height: 1.4 }
+  .sin-aire .poster-foto { bottom: 158px }
+  .paquetes .cierre { margin-top: 22px }
+
+  /* Qué ofrecemos: un índice */
+  .js .oferta { height: auto }
+  .js .oferta-fija { position: static; min-height: 0; padding: 64px 0 clamp(90px, 15vw, 140px); display: block }
+  .oferta h2, .oferta .bajada, .oferta-mapa, .oferta-lista button, .oferta-detalle { display: none }
+  .oferta .volanta { margin-bottom: 10px }
+  .oferta-ir { display: block; font: 700 clamp(46px, 14.6vw, 92px)/1.16 'Roc Condensed', Impact, sans-serif; text-transform: uppercase; text-decoration: none; transition: color .2s }
+  .oferta-lista .activo .oferta-ir { color: var(--blue) }
+
+  /* Vero y Diego */
+  .nosotros { padding: 72px 0 clamp(90px, 15vw, 140px) }
+  .razones { display: none }
+
+  /* Pasos: el avión y los títulos */
+  .pasos:not(.camino) { padding-top: 72px }
+  .pasos:not(.camino) li p { display: none }
+  .ruta ol { gap: 34px }
+  .ruta li { align-items: center }
+  .pasos:not(.camino) .cierre { margin-top: 96px }
+  .pasos:not(.camino) .borde { color: var(--parchment) !important }
+
+  /* Fans, preguntas y novedades comparten el fondo crema */
+  .fans { background: var(--parchment); color: var(--blue); padding: 50px 0 40px }
+  .fans mark { color: var(--parchment) }
+  .fans mark::before { background: var(--blue) }
+  .fans figure { background: var(--coral); color: var(--parchment) }
+  .fans .borde, .preguntas:has(+ .novedades) .borde { display: none }
+  .preguntas:not(.todas) { padding: 60px 0 clamp(90px, 15vw, 140px) }
+  .preguntas:has(+ .novedades) { padding-bottom: 40px }
+  .preguntas:not(.todas) h2 { font-size: clamp(40px, 11.4vw, 84px) }
+  .preguntas .encabezado .enlace, .novedades:not(.pagina-novedades) .encabezado { display: none }
+  .novedades:not(.pagina-novedades) { background: var(--parchment); color: var(--indigo); padding: 50px 0 clamp(110px, 18vw, 170px) }
+
+  .pensar { background: var(--parchment); color: var(--blue); padding-top: 40px }
+  .pensar mark { color: var(--parchment) }
+  .pensar mark::before { background: var(--blue) }
+  .pensar-tira li, .companias li p { background: var(--coral); color: var(--parchment) }
+  .dupla:has(+ .pensar) { padding-bottom: 40px }
+  .dupla:has(+ .pensar) .borde { display: none }
+
+  /* Consulta por pasos */
+  .cotizar { padding: 72px 0 clamp(90px, 15vw, 140px) }
+  .globo { display: none }
+  .js form { gap: 26px; padding: 26px 22px 20px; scroll-margin-top: 14px }
+  .js form [data-paso]:not(.ahora) { display: none }
+  .js .paso-guia { display: block; font-size: 15px }
+  .js .paso-sigue { display: inline-flex }
+  .js form:not([data-va="3"]) [type=submit], .js form[data-va="3"] .paso-sigue { display: none }
+  .js form:not([data-va="1"]) .paso-vuelve { display: block; background: none; border: 0; cursor: pointer }
+  .js form:not([data-va="1"]) a.enlace { display: none }
+
+  .pie-paginas { display: none }
+
+  /* Parques y zonas: foto chica al lado del texto, siempre con la línea de vuelo */
+  .quien h2 { margin-top: 80px }
+  .quien { padding-bottom: 30px }
+  .recorrido-caja { margin-top: 10px }
+  .recorrido-caja ol { gap: 34px }
+  .recorrido li, .recorrido li:nth-child(even), .parques-lista a { grid-template-columns: 40vw 1fr; gap: 18px; align-items: center; justify-items: start; text-align: left }
+  .recorrido li:nth-child(even), .parques-lista li:nth-child(even) a { grid-template-columns: 1fr 40vw }
+  .recorrido li:nth-child(even) .parada, .parques-lista li:nth-child(even) .parque-foto { order: 2 }
+  .recorrido li:nth-child(even) .recorrido-texto, .parques-lista li:nth-child(even) .parque-texto { text-align: right; justify-self: end }
+  .parada, .parque-foto { width: 100% }
+  .recorrido h3, .parque-texto h3 { font-size: clamp(25px, 7.3vw, 60px) }
+  .recorrido-texto p, .parque-texto p { font-size: 15px; line-height: 1.4; margin-top: 6px }
+  .parque-texto .enlace { display: none }
+  .parques-lista { gap: 34px }
+
+  .tira { padding: 0 0 clamp(90px, 15vw, 140px) }
+  .tira-pista { scrollbar-width: none }
+  .tira-pista::-webkit-scrollbar { display: none }
+  .tira li { flex-basis: min(74vw, 420px) }
+  .portales.viva { height: calc(var(--n) * 72svh) }
+
+  /* Tips: placas bajas */
+  .tips { padding: 72px 0 clamp(100px, 16vw, 150px) }
+  .tips-caja { gap: 28px }
+  .tips ol { gap: 14px }
+  .tips li { min-height: 0; flex-direction: row; justify-content: flex-start; align-items: center; gap: 16px; padding: 20px }
+  .tips .numero { width: 50px; height: 50px; font-size: 18px }
+  .tips li p { font-size: clamp(17px, 4.6vw, 26px); line-height: 1.3 }
+
+  /* Resto de las páginas */
+  .dupla { padding: 72px 0 clamp(90px, 15vw, 140px) }
+  .dupla article + article :is(.recta, .marco) { display: none }
+  .dupla article + article h2 { margin-top: 0 }
+  .dupla h2, .franja h2, .incluye h2 { font-size: clamp(40px, 11.4vw, 76px) }
+  .valores dl > div { padding: 18px 0 }
+  .valores dt { font-size: clamp(42px, 12vw, 100px) }
+  .buscas dt { font-size: clamp(34px, 9.4vw, 64px) }
+  .buscas dd { font-size: 17px; font-weight: 400 }
+  .buscas dd small { display: none }
+  .historia.viva { height: calc(100svh + var(--n) * 48svh) }
+  .ticket-tags { height: 130px }
+  .tickets .ticket { --corte: 130px }
+  .ticket-tags img { height: calc(88px - (var(--c) - 1) * 6px) }
+  .ticket-texto { padding: 20px 24px 24px }
+  .ticket h3 { font-size: clamp(36px, 10vw, 64px) }
+  .tickets h2 { font-size: clamp(52px, 15vw, 120px) }
+  .pasos-cortos p { display: none }
+  .pasos-cortos li { align-items: center }
+  .pasos-cortos .numero { grid-row: auto }
+}
